@@ -1,0 +1,942 @@
+/* ==========================================
+   MORA TRANO - BRAVE DARK THEME
+   Design professionnel noir et orange
+========================================== */
+
+:root {
+    --primary: #111111;
+    --primary-light: #292929;
+    --accent: #FB542B;
+    --accent-hover: #FF7043;
+
+    --background: #1A1A1A;
+    --white: #242424;
+
+    --text: #FFFFFF;
+    --text-light: #BDBDBD;
+
+    --border: #383838;
+    --success: #16A36A;
+
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   RESET ET GENERAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navbar {
+    height: 82px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111111;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.logo strong,
+.footer-logo strong {
+    color: var(--accent);
+}
+
+.logo-icon {
+    font-size: 42px;
+    color: var(--accent);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #D0D0D0;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-login,
+.btn-register {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-login {
+    border: 1px solid var(--accent);
+    color: white;
+}
+
+.btn-login:hover {
+    background: var(--primary-light);
+}
+
+.btn-register {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-register:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   HERO - BANNIERE PRINCIPALE
+========================================== */
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 9, 9, 0.96) 0%,
+            rgba(9, 9, 9, 0.78) 48%,
+            rgba(9, 9, 9, 0.25) 100%
+        ),
+        url("assets/images/hero-maison.jpg")
+        center 55% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 22px;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 510px;
+    color: #E1E1E1;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(251,84,43,0.25);
+}
+
+/* ==========================================
+   RECHERCHE GENERALE
+========================================== */
+
+.search-section {
+    position: relative;
+    z-index: 10;
+    margin: -35px auto 70px;
+    width: 88%;
+    max-width: 1400px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 12px;
+    padding: 20px;
+    background: #242424;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.search-form input,
+.search-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #181818;
+    color: white;
+    outline: none;
+}
+
+.search-form input::placeholder {
+    color: #888888;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(251,84,43,0.12);
+}
+
+.search-form button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: var(--accent-hover);
+}
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.map-section,
+.houses-section {
+    width: 88%;
+    max-width: 1400px;
+    margin: 0 auto 80px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.section-tag {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: white;
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.see-all {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.see-all:hover {
+    color: var(--accent-hover);
+}
+
+/* ==========================================
+   CARTE ET RECHERCHE
+========================================== */
+
+.map-layout {
+    display: grid;
+    grid-template-columns: 20% 80%;
+    width: 100%;
+    min-height: 600px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* RECHERCHE A GAUCHE */
+
+.map-search {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 20px 15px;
+    background: #242424;
+    border-right: 1px solid var(--border);
+    color: white;
+}
+
+.map-search h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.map-search .search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.map-search label {
+    display: block;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.map-search input,
+.map-search select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.map-search input:focus,
+.map-search select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(251,84,43,0.12);
+}
+
+.map-search button {
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.map-search button:hover {
+    background: var(--accent-hover);
+}
+
+/* CARTE A DROITE */
+
+.map-container {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    min-width: 0;
+    background: #181818;
+}
+
+#map {
+    width: 100%;
+    height: 600px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* LEGENDE DANS LA CARTE */
+
+.map-legend {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 12px 16px;
+    background: #242424;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.map-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.map-legend .green {
+    background: var(--success);
+}
+
+.map-legend .orange {
+    background: var(--accent);
+}
+
+/* POPUP LEAFLET */
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #242424;
+    color: white;
+}
+
+.leaflet-popup-content {
+    color: white;
+}
+
+.leaflet-popup-content a {
+    color: var(--accent);
+}
+
+/* ==========================================
+   CARTES DES MAISONS
+========================================== */
+
+.houses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.house-card {
+    background: #242424;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.house-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.house-image {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+}
+
+.house-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.house-card:hover .house-image img {
+    transform: scale(1.05);
+}
+
+/* BADGE */
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(22,163,106,0.18);
+    color: #4ADE80;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* INFORMATIONS MAISON */
+
+.house-info {
+    padding: 22px;
+}
+
+.house-location {
+    display: block;
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.house-info h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.house-info > p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.house-details {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.house-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+}
+
+.house-footer strong {
+    color: var(--accent);
+    font-size: 19px;
+}
+
+.house-footer small {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.house-footer a {
+    background: var(--accent);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.house-footer a:hover {
+    background: var(--accent-hover);
+}
+
+/* MESSAGE AUCUNE MAISON */
+
+.empty-message {
+    color: var(--text-light);
+    background: #242424;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: #111111;
+    color: #BDBDBD;
+    padding: 55px 8%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #BDBDBD;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETTES
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .navbar nav {
+        gap: 16px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .search-section,
+    .map-section,
+    .houses-section {
+        width: 92%;
+    }
+
+    .houses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .house-image {
+        height: 220px;
+    }
+
+    .map-layout {
+        grid-template-columns: 25% 75%;
+    }
+
+    .map-search {
+        padding: 18px 12px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - TELEPHONES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 0 5px;
+        gap: 22px;
+    }
+
+    .navbar nav a {
+        white-space: nowrap;
+    }
+
+    .btn-login,
+    .btn-register {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 55px 6%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .search-section {
+        margin: -25px auto 55px;
+        width: 92%;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .search-form input,
+    .search-form select,
+    .search-form button {
+        min-height: 48px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    /* Carte en haut et recherche en dessous */
+
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .map-search {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 20px;
+        border-right: none;
+        border-top: 1px solid var(--border);
+    }
+
+    #map {
+        height: 450px;
+    }
+
+    .map-search .search-form {
+        gap: 10px;
+    }
+
+    .map-legend {
+        gap: 12px;
+    }
+
+    .houses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .house-image {
+        height: 250px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - PETITS TELEPHONES
+========================================== */
+
+@media (max-width: 400px) {
+
+    .nav-actions {
+        width: 100%;
+    }
+
+    .nav-actions a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .house-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .house-footer a {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* ================================
+   ACCUEIL - HERO PUBLIC
+================================ */
+
+.hero-home {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0 0 20px 20px;
+}
+
+.hero-home-content {
+    max-width: 650px;
+}
+
+.hero-home .hero-tag {
+    display: inline-block;
+    color: #FB542B;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero-home h1 {
+    color: #FFFFFF;
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-home h1 span {
+    display: block;
+    color: #FB542B;
+}
+
+.hero-home p {
+    color: #D0D0D0;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons a {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero-buttons .btn-register {
+    background: #FB542B;
+    color: white;
+}
+
+.hero-buttons .btn-register:hover {
+    background: #FF7043;
+    transform: translateY(-3px);
+}
+
+.hero-buttons .btn-login {
+    background: transparent;
+    color: white;
+    border: 1px solid #FFFFFF;
+}
+
+.hero-buttons .btn-login:hover {
+    background: #FFFFFF;
+    color: #111111;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-home {
+        min-height: 500px;
+        padding: 60px 6%;
+    }
+
+    .hero-home h1 {
+        font-size: 36px;
+    }
+
+    .hero-home p {
+        font-size: 15px;
+    }
+}
