@@ -1,5 +1,6 @@
 package mg.tranomora.model;
 import mg.tranomora.exception.UtilisateurException;
+import java.sql.Date;
 
 public class Utilisateur {
 	private  int id_utilisateur;
@@ -9,7 +10,7 @@ public class Utilisateur {
 	private  String mot_de_pass;
 	private  String mot_de_pass_hash;
 	private  String statut;
-	private  String date_creation;
+	private  Date date_creation;
 	private String role;
 	
 	
@@ -44,7 +45,7 @@ public class Utilisateur {
 		this.statut=statut;
 	}
 	
-	public void setDate_creation(String datecreation){
+	public void setDate_creation(Date datecreation){
 		this.date_creation=datecreation;
 	}
 
@@ -75,12 +76,13 @@ public class Utilisateur {
 		return mot_de_pass_hash;
 	}
 	
-	public String getDateCreation(){
+	public Date getDateCreation(){
 		return date_creation;
 	}
     public String getMotdepass(){
     	return mot_de_pass;
     }
+    
     public String getTel(){
     	return tel;
     }

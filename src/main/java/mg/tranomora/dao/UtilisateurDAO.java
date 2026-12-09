@@ -11,7 +11,7 @@ public class UtilisateurDAO {
 	
 	public static List<Utilisateur> afficherUtilisateur() throws UtilisateurException {
 		
-	   String   sql = "SELECT*FROM utilisateur";
+	   String   sql = "SELECT*FROM utilisateur ORDER BY ate_creation DESC ";
 	   List<Utilisateur> users = new ArrayList<>();
 	   
 	   try(Connection con = DBConnection.getConnexion();
@@ -25,6 +25,10 @@ public class UtilisateurDAO {
 			     u.setIdUtilisateur(resultat.getInt("id_utilisateur"));
 			     u.setNom(resultat.getString("nom"));
 			     u.setEmail(resultat.getString("email"));
+			     u.setTel(resultat.getString("tel"));
+			     u.setRole(resultat.getString("role"));
+			     u.setStatut(resultat.getString("statut"));
+			     u.setDate_creation(resultat.getDate("date_creation"));
 			     u.setMotdepasshash(resultat.getString("mot_de_passe_hash"));
 			     }catch(UtilisateurException e){
 			    	 System.out.print(e); }
@@ -101,7 +105,7 @@ public class UtilisateurDAO {
 
 	            u.setRole(resultat.getString("role"));
 	            u.setStatut(resultat.getString("statut"));
-	            u.setDate_creation(resultat.getString("date_creation"));
+	            u.setDate_creation(resultat.getDate("date_creation"));
 	            u.setTel(resultat.getString("tel"));
 	        }
 

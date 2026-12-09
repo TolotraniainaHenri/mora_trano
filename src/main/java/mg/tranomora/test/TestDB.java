@@ -33,12 +33,15 @@ public static void main(String[] args ) {
 	System.out.println("Add utilisateur: " + statut);
 	System.out.println(" ===============================  \n");
 	
+	System.out.println(" ============= Afficahge Tous les utilisateurs  ======\n");
 	for(Utilisateur u : users) {
 		System.out.println(u.getIdUtilisateur());
 		System.out.println(u.getNom());
 		System.out.println(u.getEmail());
 		System.out.println(u.getMotdepasshash());
-		
+		System.out.println(u.getTel());
+		System.out.println(u.getRole());
+		System.out.println(u.getDateCreation());
 		
 	}
 	

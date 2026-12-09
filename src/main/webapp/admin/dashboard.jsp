@@ -108,10 +108,10 @@
                 Gestion des maisons
             </a>
 
-            <a href="<%= ctx %>/admin/utilisateurs"
+            <a href="<%= ctx %>/AdminUtilisateurServlet"
                class="menu-link">
                 <span>♙</span>
-                Utilisateurs
+                Gestion des Utilisateurs
             </a>
 
             <a href="<%= ctx %>/admin/proprietaires"
