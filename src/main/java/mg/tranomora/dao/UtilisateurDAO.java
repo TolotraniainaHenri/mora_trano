@@ -139,6 +139,29 @@ public class UtilisateurDAO {
 		}
 		return check;
 	}
+	public static boolean updateUtlisateurByEmail(String email , String motdepasshash){
+		boolean check = false;
+		String sql = "UPDATE utilisateur SET mot_de_passe_hash= ? WHERE email= ?";
+		
+		try(Connection con = DBConnection.getConnexion();
+			PreparedStatement ps = con.prepareStatement(sql)){
+			
+			ps.setString(1, motdepasshash);
+			ps.setString(2, email);
+			
+			int result = ps.executeUpdate();
+			
+			if(result > 0){
+				 check = true;
+			}else {
+				 check = false;
+			}	
+			
+		}catch(SQLException e) {
+			System.out.println(e);
+		}
+		return check;
+	}
 	public static boolean deleteUtilisateurByID(int id){
 		boolean check = false;
 		String sql = "DELETE FROM  utilisateur WHERE id_utilisateur= ?";

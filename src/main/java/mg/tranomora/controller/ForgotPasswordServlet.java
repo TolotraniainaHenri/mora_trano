@@ -1,6 +1,7 @@
 package mg.tranomora.controller;
+import mg.tranomora.util.EmailUtil;
 import mg.tranomora.util.*;
-import util.EmailUtil;
+
 import mg.tranomora.model.*;
 import mg.tranomora.dao.*;
 import mg.tranomora.exception.UtilisateurException;
@@ -32,12 +33,17 @@ public class ForgotPasswordServlet extends HttpServlet {
 		try {
 		    try {
 			    u.setEmail(email);
-                String sujet = "Réinitialisation de votre mot de passe";
+                String sujet = "Réinitialisation de votre mot de passe , Mora trano";
                 String contenu =
                         "Mora Trano ,\n\n"
                         + "Voici votre code de vérification : " + code + "\n\n"
                         + "Ce code expire dans 10 minutes.\n"
                         + "Si vous n'avez pas demandé cette réinitialisation, ignorez cet email.";
+                
+                // On envoie le code vers email
+                EmailUtil.envoyerEmail(code, sujet, contenu);
+                
+                
                 
                 byte[] empreinte = MessageDigest.getInstance("SHA-256")        // 2. Calculer l'empreinte SHA-256
                         .digest(code.getBytes("UTF-8"));
@@ -56,10 +62,11 @@ public class ForgotPasswordServlet extends HttpServlet {
                             session.setAttribute("resetEmail", email);
                             session.setAttribute("resetCodeHash", codeHash.toString());
                             session.setAttribute("resetCodeExpiresAt", System.currentTimeMillis() + 10 * 60 * 1000);  //retourne le temps actuel en millisecondes depuis le 1er janvier 1970 à minuit UTC.
-                            session.setAttribute("resetAttr", 0); 
+                            session.setAttribute("resetAttempts", 0); 
                             
-                request.setAttribute("message","Un code de vérification a été envoyé à votre adresse email Bro!.");
+                request.setAttribute("message","Un code de vérification a été envoyé à votre adresse email.");
                 request.getRequestDispatcher("verification.jsp").forward(request, response);
+                
 
                      } catch (UtilisateurException e) {
                     request.setAttribute("erreur", e);

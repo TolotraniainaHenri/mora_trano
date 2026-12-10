@@ -132,7 +132,7 @@
     </div>
 
     <script>
-    // Cet script c'est juste pour voir facileme le mot de passe , pendant l'ecriture 
+    // Cet script c'est juste pour voir facilement le mot de passe , pendant l'ecriture 
         const password = document.getElementById("password");
         const toggle = document.getElementById("togglePassword");
 

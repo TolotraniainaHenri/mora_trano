@@ -49,7 +49,7 @@
             <input 
                 type="password" 
                 name="newPassword"
-                placeholder="Nouveau mot de passe (6car. min)" 
+                placeholder="Nouveau mot de passe (8car. min)" 
                 required>
        
              <input 

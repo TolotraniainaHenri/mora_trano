@@ -42,7 +42,7 @@ public class RegisterServlet extends HttpServlet {
 			  verifierUtilisateur.setEmail(email);
 			  
 			  if(email.equals(verifierUtilisateur.getEmail())) {
-					request.setAttribute(confirmPwd, verifierUtilisateur);
+					
 					request.setAttribute("erreur", "Erreur, Email deja exister!");
 					request.getRequestDispatcher("inscription.jsp").forward(request, response);
 					return;
