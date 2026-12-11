@@ -26,6 +26,105 @@ public class MaisonDAO {
 		        "ORDER BY m.date_creation DESC " +
 		        "LIMIT 9";
 	 
+	 
+	// Liste complet  des maisons pour l'administration
+	 public List<Maison> listerToutesLesMaisons() throws SQLException {
+
+	     List<Maison> maisons = new ArrayList<>();
+
+	     String sql = """
+	         SELECT
+	             m.id_maison,
+	             m.id_proprietaire,
+	             m.titre,
+	             m.adress,
+	             m.ville,
+	             m.quartier,
+	             m.prix,
+	             m.devise,
+	             m.superficie,
+	             m.nb_chambres,
+	             m.description,
+	             m.status,
+	             m.latitude,
+	             m.longitude,
+
+	             p.nom AS nom_proprietaire,
+	             p.email AS email_proprietaire,
+	             p.tel AS tel_proprietaire,
+
+	             (
+	                 SELECT ph.url_photo
+	                 FROM photo ph
+	                 WHERE ph.id_maison = m.id_maison
+	                 ORDER BY ph.est_principale DESC,
+	                          ph.ordre ASC,
+	                          ph.id_photo ASC
+	                 LIMIT 1
+	             ) AS url_photo
+
+	         FROM maison m
+
+	         LEFT JOIN proprietaire p
+	             ON p.id_proprietaire = m.id_proprietaire
+
+	         ORDER BY m.date_creation DESC
+	     """;
+
+	     try (Connection con = DBConnection.getConnexion();
+	          PreparedStatement ps = con.prepareStatement(sql);
+	          ResultSet rs = ps.executeQuery()) {
+
+	         while (rs.next()) {
+
+	             Maison maison = new Maison();
+
+	             maison.setIdMaison(rs.getInt("id_maison"));
+
+	             maison.setIdProprietaire(
+	                 rs.getObject("id_proprietaire", Integer.class)
+	             );
+
+	             maison.setTitre(rs.getString("titre"));
+	             maison.setAdresse(rs.getString("adress"));
+	             maison.setVille(rs.getString("ville"));
+	             maison.setQuartier(rs.getString("quartier"));
+
+	             maison.setPrix(rs.getBigDecimal("prix"));
+	             maison.setDevise(rs.getString("devise"));
+	             maison.setSuperficie(rs.getBigDecimal("superficie"));
+
+	             maison.setNbChambres(
+	                 rs.getObject("nb_chambres", Integer.class)
+	             );
+
+	             maison.setDescription(rs.getString("description"));
+	             maison.setStatus(rs.getString("status"));
+
+	             maison.setLatitude(rs.getBigDecimal("latitude"));
+	             maison.setLongitude(rs.getBigDecimal("longitude"));
+
+	             maison.setUrlPhoto(rs.getString("url_photo"));
+
+	             // Informations du propriétaire
+	             maison.setNomProprietaire(
+	                 rs.getString("nom_proprietaire")
+	             );
+
+	             maison.setEmailProprietaire(
+	                 rs.getString("email_proprietaire")
+	             );
+
+	             maison.setTelProprietaire(
+	                 rs.getString("tel_proprietaire")
+	             );
+
+	             maisons.add(maison);
+	         }
+	     }
+
+	     return maisons;
+	 }
 	 public List<Maison> listerMaisonsAccueil() throws SQLException {
 		 
 		 List<Maison> maisons = new ArrayList<>();

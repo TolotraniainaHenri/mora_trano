@@ -11,7 +11,7 @@ public class UtilisateurDAO {
 	
 	public static List<Utilisateur> afficherUtilisateur() throws UtilisateurException {
 		
-	   String   sql = "SELECT*FROM utilisateur ORDER BY ate_creation DESC ";
+	   String   sql = "SELECT*FROM utilisateur ORDER BY date_creation DESC ";
 	   List<Utilisateur> users = new ArrayList<>();
 	   
 	   try(Connection con = DBConnection.getConnexion();

@@ -101,12 +101,11 @@
                 <span>▦</span>
                 Tableau de bord
             </a>
-
-            <a href="<%= ctx %>/listePhoto"
-               class="menu-link">
-                <span>⌂</span>
-                Gestion des maisons
-            </a>
+             <a href="<%= request.getContextPath() %>/adminMaison"
+  		          class="menu-link">
+  	             <i class="fas fa-house"></i>
+  			    <span>Gestion des maisons</span>
+			</a>
 
             <a href="<%= ctx %>/AdminUtilisateurServlet"
                class="menu-link">

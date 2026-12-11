@@ -19,6 +19,12 @@ public class Maison {
     private String urlPhoto;
     
     
+ // Informations du propriétaire
+    private Integer idProprietaire;
+    private String nomProprietaire;
+    private String emailProprietaire;
+    private String telProprietaire;
+    
     private BigDecimal latitude;
     private BigDecimal longitude;
 
@@ -160,4 +166,37 @@ public class Maison {
         }
     	
     }
+    
+    public Integer getIdProprietaire() {
+        return idProprietaire;
+    }
+
+    public void setIdProprietaire(Integer idProprietaire) {
+        this.idProprietaire = idProprietaire;
+    }
+
+    public String getNomProprietaire() {
+        return nomProprietaire;
+    }
+
+    public void setNomProprietaire(String nomProprietaire) {
+        this.nomProprietaire = nomProprietaire;
+    }
+
+    public String getEmailProprietaire() {
+        return emailProprietaire;
+    }
+
+    public void setEmailProprietaire(String emailProprietaire) {
+        this.emailProprietaire = emailProprietaire;
+    }
+
+    public String getTelProprietaire() {
+        return telProprietaire;
+    }
+
+    public void setTelProprietaire(String telProprietaire) {
+        this.telProprietaire = telProprietaire;
+    }
+    
 }
