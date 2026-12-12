@@ -68,7 +68,8 @@ String contextPath = request.getContextPath();
 
 <form action="<%= contextPath %>/admin/maison/modifier"
       method="POST"
-      class="edit-form">
+      class="edit-form"
+       enctype="multipart/form-data">
 
     <input type="hidden" name="idMaison"
            value="<%= maison.getIdMaison() %>">
@@ -244,6 +245,28 @@ String contextPath = request.getContextPath();
         </p>
 
     </section>
+    
+    <div class="form-group">
+    <label for="photo">Changer la photo de la maison</label>
+
+    <input
+        type="file"
+        id="photo"
+        name="photo"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <small>
+        Formats acceptés : JPG, PNG et WEBP.
+        Laisse vide pour conserver la photo actuelle.
+     </small>
+   </div>
+    
+    
+    
+    
+    
+    
 
     <!-- ACTIONS -->
     <div class="form-actions">
