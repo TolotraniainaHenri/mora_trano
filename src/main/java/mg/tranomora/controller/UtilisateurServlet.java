@@ -15,7 +15,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 
-@WebServlet("/utilisateur/dashboard")
+@WebServlet("/utilisateurDashboard")
 public class UtilisateurServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private final MaisonDAO maisonDAO = new  MaisonDAO();

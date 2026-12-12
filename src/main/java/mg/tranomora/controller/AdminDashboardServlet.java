@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet("/admin/dashboard")
+@WebServlet("/adminDashboard")
 public class AdminDashboardServlet extends HttpServlet {
 
     private AdminDashboardDAO dashboardDAO;

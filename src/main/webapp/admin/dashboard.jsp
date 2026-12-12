@@ -85,7 +85,7 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <a href="<%= ctx %>/admin/dashboard" class="brand">
+        <a href="<%= ctx %>/adminDashboard" class="brand">
             <span class="brand-icon">⌂</span>
             <span>Mora <strong>Trano</strong></span>
         </a>
@@ -107,13 +107,13 @@
   			    <span>Gestion des maisons</span>
 			</a>
 
-            <a href="<%= ctx %>/AdminUtilisateurServlet"
+            <a href="<%= ctx %>/adminUtilisateur"
                class="menu-link">
                 <span>♙</span>
                 Gestion des Utilisateurs
             </a>
 
-            <a href="<%= ctx %>/admin/proprietaires"
+            <a href="<%= ctx %>/adminProprietaire"
                class="menu-link">
                 <span>♧</span>
                 Propriétaires
@@ -307,7 +307,7 @@
                     <p>Les cinq dernières maisons enregistrées.</p>
                 </div>
 
-                <a href="<%= ctx %>/admin/maisons"
+                <a href="<%= ctx %>/adminMaison"
                    class="view-all">
                     Voir tout →
                 </a>

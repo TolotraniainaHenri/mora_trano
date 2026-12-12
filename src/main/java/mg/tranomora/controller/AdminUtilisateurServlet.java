@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet("/AdminUtilisateurServlet")
+@WebServlet("/adminUtilisateur")
 public class AdminUtilisateurServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        

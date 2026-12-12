@@ -99,13 +99,13 @@
 
             <p class="menu-title">MENU PRINCIPAL</p>
 
-            <a href="<%= request.getContextPath() %>/admin/dashboard"
+            <a href="<%= request.getContextPath() %>/adminDashboard"
                 class="menu-link">
                 <span>▦</span>
                 Tableau de bord
             </a>
 
-            <a href="<%= request.getContextPath() %>/admin/utilisateurs"
+            <a href="<%= request.getContextPath() %>/adminUtilisateur"
                 class="menu-link active">
                 <span>♙</span>
                 Utilisateurs
@@ -117,7 +117,7 @@
                 Propriétaires
             </a>
 
-            <a href="<%= request.getContextPath() %>/admin/maisons"
+            <a href="<%= request.getContextPath() %>/adminMaison"
                 class="menu-link">
                 <span>⌂</span>
                 Maisons

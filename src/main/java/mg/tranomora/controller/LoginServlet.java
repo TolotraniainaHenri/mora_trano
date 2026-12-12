@@ -63,7 +63,7 @@ public class LoginServlet extends HttpServlet {
 			 request.setAttribute("message", "Bien venue , vous etes connecter");
 			 if ("ADMIN".equals(u2.getRole())) {
 
-			     response.sendRedirect(request.getContextPath() + "/admin/dashboard");
+			     response.sendRedirect(request.getContextPath() + "/adminDashboard");
 
 			 } else if ("PROPRIETAIRE".equals(u2.getRole())) {
 
@@ -71,7 +71,7 @@ public class LoginServlet extends HttpServlet {
 
 			 } else if ("UTILISATEUR".equals(u2.getRole())) {
 
-			     response.sendRedirect(request.getContextPath() + "/utilisateur/dashboard");
+			     response.sendRedirect(request.getContextPath() + "/utilisateurDashboard");
 
 			 } else {
 

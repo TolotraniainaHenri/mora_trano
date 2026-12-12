@@ -92,13 +92,13 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
 
     <nav class="sidebar-menu">
 
-        <a href="<%= request.getContextPath() %>/admin/dashboard"
+        <a href="<%= request.getContextPath() %>/adminDashboard"
            class="menu-link">
             <i class="fas fa-chart-pie"></i>
             <span>Dashboard</span>
         </a>
 
-        <a href="<%= request.getContextPath() %>/admin/utilisateurs"
+        <a href="<%= request.getContextPath() %>/adminUtilisateur"
            class="menu-link">
             <i class="fas fa-users"></i>
             <span>Utilisateurs</span>
@@ -110,7 +110,7 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
             <span>Propriétaires</span>
         </a>
 
-        <a href="<%= request.getContextPath() %>/admin/maisons"
+        <a href="<%= request.getContextPath() %>/adminMaison"
            class="menu-link active">
             <i class="fas fa-house"></i>
             <span>Gestion des maisons</span>
@@ -353,12 +353,13 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
 
                         <td>
                             <div class="maison-info">
-
-                                <img src="<%= escapeHtml(photoSrc) %>"
-                                     alt="Photo de la maison"
-                                     class="maison-photo"
-                                     onerror="this.onerror=null;this.src='<%= request.getContextPath() %>/assets/images/maison-default.jpg';">
-
+                                   <% if (maison.getUrlPhoto() != null && !maison.getUrlPhoto().isEmpty()) { %>
+        									<img src="<%= maison.getUrlPhoto() %>"
+       											      alt="Photo de la maison"
+       												  class="maison-photo">
+  									<% } else { %>
+    								     <div class="no-photo">Aucune photo</div>
+  								    <% } %>
                                 <div>
                                     <strong>
                                         <%= escapeHtml(maison.getTitre()) %>
@@ -413,7 +414,7 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
                         <td>
                             <div class="action-buttons">
 
-                                <a href="<%= request.getContextPath() %>/admin/maison/detail?id=<%= maison.getIdMaison() %>"
+                                <a href="<%= request.getContextPath() %>/detail-maison?id=<%= maison.getIdMaison() %>"
                                    class="action-btn detail-btn"
                                    title="Voir les détails">
                                     <i class="fas fa-eye"></i>
@@ -463,24 +464,31 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
 <!-- JAVASCRIPT : RECHERCHE ET FILTRES -->
 
 <script>
+
 const searchInput = document.getElementById("searchInput");
 const statusFilter = document.getElementById("statusFilter");
 const cityFilter = document.getElementById("cityFilter");
 
 const rows = document.querySelectorAll(".maison-row");
+
 const noResult = document.getElementById("noResult");
 const resultCount = document.getElementById("resultCount");
 
-// Normaliser le texte : minuscules + suppression des accents
+
+// Normalisation : minuscules, suppression des accents
 function normaliser(texte) {
+
     return (texte || "")
         .toString()
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
+
 }
 
+
+// Fonction principale de filtrage
 function filtrerMaisons() {
 
     const recherche = normaliser(searchInput.value);
@@ -495,65 +503,88 @@ function filtrerMaisons() {
         const status = normaliser(row.dataset.status);
         const city = normaliser(row.dataset.city);
 
+
         // Recherche textuelle
         const correspondRecherche =
             texte.includes(recherche);
+
 
         // Filtrage par statut
         let correspondStatut = true;
 
         if (statut === "reserve") {
+
             correspondStatut = status.includes("reserv");
-        } 
-        else if (statut === "desactive") {
+
+        } else if (statut === "desactive") {
+
             correspondStatut =
                 status.includes("desactiv") ||
                 status === "inactive";
-        } 
-        else if (statut !== "") {
+
+        } else if (statut !== "") {
+
             correspondStatut = status === statut;
+
         }
+
 
         // Filtrage par ville
         const correspondVille =
             ville === "" || city === ville;
 
-        // Combinaison des trois filtres
+
+        // Combinaison des filtres
         const visible =
             correspondRecherche &&
             correspondStatut &&
             correspondVille;
 
+
+        // Affichage ou masquage de la ligne
         row.style.display = visible ? "" : "none";
+
 
         if (visible) {
             compteur++;
         }
+
     });
 
-    // Afficher ou masquer le message
+
+    // Message si aucun résultat
     if (noResult) {
+
         noResult.style.display =
-            rows.length > 0 && compteur === 0 ? "block" : "none";
+            rows.length > 0 && compteur === 0
+                ? "block"
+                : "none";
+
     }
 
-    // Actualiser le nombre de résultats
+
+    // Mise à jour du compteur
     if (resultCount) {
+
         resultCount.textContent =
             compteur + " maison(s) affichée(s)";
+
     }
+
 }
+
 
 // Événements
 searchInput.addEventListener("input", filtrerMaisons);
+
 statusFilter.addEventListener("change", filtrerMaisons);
+
 cityFilter.addEventListener("change", filtrerMaisons);
+
 
 // Initialisation
 filtrerMaisons();
 
-
-
- </script>
+</script>
 </body> 
 </html>
