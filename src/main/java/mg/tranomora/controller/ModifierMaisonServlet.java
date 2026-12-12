@@ -1,71 +1,69 @@
 package mg.tranomora.controller;
-import jakarta.servlet.annotation.MultipartConfig;
 
-
-
-
+import mg.tranomora.dao.MaisonDAO;
 import mg.tranomora.dao.PhotoDAO;
+
+import mg.tranomora.model.Maison;
+
 import mg.tranomora.config.CloudinaryService;
 import mg.tranomora.config.CloudinaryConfig;
 
-import jakarta.servlet.http.Part;
-
-import java.io.InputStream;
-import java.util.Map;
-import com.cloudinary.utils.ObjectUtils;
-
-
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-
-
-
-
-
-import mg.tranomora.dao.MaisonDAO;
-import mg.tranomora.model.Maison;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.annotation.MultipartConfig;
+
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.ByteArrayInputStream;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+
+import java.util.Map;
+
+import com.cloudinary.utils.ObjectUtils;
+
+
 @WebServlet("/admin/maison/modifier")
 @MultipartConfig(
-	    fileSizeThreshold = 1024 * 1024,
-	    maxFileSize = 5 * 1024 * 1024,
-	    maxRequestSize = 6 * 1024 * 1024
-	)
+    fileSizeThreshold = 1024 * 1024,
+    maxFileSize = 5 * 1024 * 1024,
+    maxRequestSize = 6 * 1024 * 1024
+)
 public class ModifierMaisonServlet extends HttpServlet {
 
     private MaisonDAO maisonDAO;
     private PhotoDAO photoDAO;
 
-    // Méthode publique appelée une fois au démarrage
-    
+
     @Override
     public void init() {
         maisonDAO = new MaisonDAO();
         photoDAO = new PhotoDAO();
     }
 
-    // Vérification de la session administrateur
-    private boolean verifierAdmin(HttpServletRequest request,
-                                 HttpServletResponse response)
-            throws IOException {
+
+    // VERIFICATION ADMINISTRATEUR
+    private boolean verifierAdmin(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) throws IOException {
 
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("email") == null) {
-            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            response.sendRedirect(
+                request.getContextPath() + "/login.jsp"
+            );
             return false;
         }
 
@@ -80,11 +78,13 @@ public class ModifierMaisonServlet extends HttpServlet {
         return true;
     }
 
+
     // AFFICHER LE FORMULAIRE
     @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) throws ServletException, IOException {
 
         if (!verifierAdmin(request, response)) {
             return;
@@ -93,6 +93,7 @@ public class ModifierMaisonServlet extends HttpServlet {
         String idParam = request.getParameter("id");
 
         try {
+
             int idMaison = Integer.parseInt(idParam);
 
             if (idMaison <= 0) {
@@ -131,80 +132,73 @@ public class ModifierMaisonServlet extends HttpServlet {
         }
     }
 
+
     // ENREGISTRER LES MODIFICATIONS
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
-        
-        
-        
-        
-     // Récupération du fichier envoyé depuis le formulaire
-        Part fichierPhoto = request.getPart("photo");
-        
-        boolean nouvellePhoto = fichierPhoto != null
-                && fichierPhoto.getSize() > 0;
-                
-                if (nouvellePhoto) {
 
-                    String typeMime = fichierPhoto.getContentType();
-
-                    if (typeMime == null
-                            || (!typeMime.equals("image/jpeg")
-                            && !typeMime.equals("image/png")
-                            && !typeMime.equals("image/webp"))) {
-
-                        response.sendError(
-                            HttpServletResponse.SC_BAD_REQUEST,
-                            "Format de photo invalide. Formats acceptés : JPG, PNG et WEBP."
-                        );
-                        return;
-                    }
-                }
-                if (nouvellePhoto) {
-
-                    byte[] contenuPhoto = fichierPhoto.getInputStream().readAllBytes();
-
-                    BufferedImage image = ImageIO.read(
-                        new ByteArrayInputStream(contenuPhoto)
-                    );
-
-                    if (image == null) {
-                        response.sendError(
-                            HttpServletResponse.SC_BAD_REQUEST,
-                            "Le fichier sélectionné n'est pas une image valide."
-                        );
-                        return;
-                    }
-
-                    if (image.getWidth() > 6000 || image.getHeight() > 6000) {
-                        response.sendError(
-                            HttpServletResponse.SC_BAD_REQUEST,
-                            "Les dimensions de la photo sont trop grandes."
-                        );
-                        return;
-                    }
-                }
-                
-                
-                
-                
-                
-                
-         
-                
-                
-
+        // 1. Vérifier l'administrateur
         if (!verifierAdmin(request, response)) {
             return;
         }
 
         try {
 
-            // 1. Récupération de l'identifiant
+            // 2. Récupérer le fichier photo
+            Part fichierPhoto = request.getPart("photo");
+
+            boolean nouvellePhoto = fichierPhoto != null
+                    && fichierPhoto.getSize() > 0;
+
+            byte[] contenuPhoto = null;
+
+            // 3. Vérifier la photo
+            if (nouvellePhoto) {
+
+                String typeMime = fichierPhoto.getContentType();
+
+                if (!"image/jpeg".equals(typeMime)
+                        && !"image/png".equals(typeMime)) {
+
+                    response.sendError(
+                        HttpServletResponse.SC_BAD_REQUEST,
+                        "Formats acceptés : JPG et PNG."
+                    );
+                    return;
+                }
+
+                contenuPhoto = fichierPhoto.getInputStream().readAllBytes();
+
+                BufferedImage image = ImageIO.read(
+                    new ByteArrayInputStream(contenuPhoto)
+                );
+
+                if (image == null) {
+                    response.sendError(
+                        HttpServletResponse.SC_BAD_REQUEST,
+                        "Le fichier sélectionné n'est pas une image valide."
+                    );
+                    return;
+                }
+
+                if (image.getWidth() > 6000
+                        || image.getHeight() > 6000) {
+
+                    response.sendError(
+                        HttpServletResponse.SC_BAD_REQUEST,
+                        "Les dimensions de la photo sont trop grandes."
+                    );
+                    return;
+                }
+            }
+
+
+            // 4. Récupérer l'identifiant de la maison
             int idMaison = Integer.parseInt(
                 request.getParameter("idMaison")
             );
@@ -214,7 +208,8 @@ public class ModifierMaisonServlet extends HttpServlet {
                 return;
             }
 
-            // 2. Récupérer la maison existante
+
+            // 5. Récupérer la maison existante
             Maison maison = maisonDAO.trouverParId(idMaison);
 
             if (maison == null) {
@@ -225,7 +220,8 @@ public class ModifierMaisonServlet extends HttpServlet {
                 return;
             }
 
-            // 3. Récupérer les données du formulaire
+
+            // 6. Récupérer les données du formulaire
             String titre = request.getParameter("titre");
             String prixParam = request.getParameter("prix");
 
@@ -249,7 +245,8 @@ public class ModifierMaisonServlet extends HttpServlet {
                 return;
             }
 
-            // 4. Mise à jour des informations
+
+            // 7. Modifier les informations de la maison
             maison.setTitre(titre.trim());
             maison.setPrix(prix);
             maison.setDevise(request.getParameter("devise"));
@@ -257,6 +254,7 @@ public class ModifierMaisonServlet extends HttpServlet {
             maison.setAdresse(request.getParameter("adresse"));
             maison.setVille(request.getParameter("ville"));
             maison.setQuartier(request.getParameter("quartier"));
+
 
             // Superficie
             String superficieParam = request.getParameter("superficie");
@@ -279,6 +277,7 @@ public class ModifierMaisonServlet extends HttpServlet {
                 maison.setSuperficie(null);
             }
 
+
             // Nombre de chambres
             String chambresParam = request.getParameter("nbChambres");
 
@@ -300,6 +299,7 @@ public class ModifierMaisonServlet extends HttpServlet {
                 maison.setNbChambres(null);
             }
 
+
             // Coordonnées GPS
             String latitudeParam = request.getParameter("latitude");
             String longitudeParam = request.getParameter("longitude");
@@ -314,10 +314,13 @@ public class ModifierMaisonServlet extends HttpServlet {
                     ? null : new BigDecimal(longitudeParam)
             );
 
-            // Vérification des coordonnées
+
+            // Vérifier latitude
             if (maison.getLatitude() != null
-                    && (maison.getLatitude().compareTo(new BigDecimal("-90")) < 0
-                    || maison.getLatitude().compareTo(new BigDecimal("90")) > 0)) {
+                    && (maison.getLatitude().compareTo(
+                            new BigDecimal("-90")) < 0
+                    || maison.getLatitude().compareTo(
+                            new BigDecimal("90")) > 0)) {
 
                 response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,
@@ -326,9 +329,13 @@ public class ModifierMaisonServlet extends HttpServlet {
                 return;
             }
 
+
+            // Vérifier longitude
             if (maison.getLongitude() != null
-                    && (maison.getLongitude().compareTo(new BigDecimal("-180")) < 0
-                    || maison.getLongitude().compareTo(new BigDecimal("180")) > 0)) {
+                    && (maison.getLongitude().compareTo(
+                            new BigDecimal("-180")) < 0
+                    || maison.getLongitude().compareTo(
+                            new BigDecimal("180")) > 0)) {
 
                 response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,
@@ -336,6 +343,7 @@ public class ModifierMaisonServlet extends HttpServlet {
                 );
                 return;
             }
+
 
             // Statut
             String status = request.getParameter("status");
@@ -353,21 +361,20 @@ public class ModifierMaisonServlet extends HttpServlet {
 
             maison.setStatus(status);
 
-            // Le propriétaire et la photo restent inchangés.
-            // Ils proviennent de la maison récupérée en base.
 
-            // 5. Enregistrer dans MySQL
+            // 8. Enregistrer les informations dans MySQL
             boolean modifie = maisonDAO.modifierMaison(maison);
-            
-            
-            
 
             if (!modifie) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND,
-                        "Maison introuvable.");
+                response.sendError(
+                    HttpServletResponse.SC_NOT_FOUND,
+                    "Maison introuvable."
+                );
                 return;
             }
 
+
+            // 9. Envoyer la nouvelle photo vers Cloudinary
             if (nouvellePhoto) {
 
                 String nomFichier = "maison_" + idMaison + "_"
@@ -375,77 +382,95 @@ public class ModifierMaisonServlet extends HttpServlet {
 
                 Map resultatCloudinary;
 
-                try (InputStream input = fichierPhoto.getInputStream()) {
+                try (
+                    InputStream input = new ByteArrayInputStream(contenuPhoto)
+                ) {
 
                     resultatCloudinary = CloudinaryService.uploadPhoto(
-                            input,
-                            nomFichier
+                        input,
+                        nomFichier
                     );
 
                 } catch (Exception e) {
-                    throw new ServletException("Erreur lors de l'envoi de la photo vers Cloudinary.", e);
+
+                    throw new ServletException(
+                        "Erreur lors de l'envoi de la photo vers Cloudinary.",
+                        e
+                    );
                 }
 
+
+                // 10. Récupérer les informations Cloudinary
                 String publicId = (String) resultatCloudinary.get("public_id");
+
                 String urlPhoto = (String) resultatCloudinary.get("secure_url");
 
-                String ancienPublicId = photoDAO.remplacerPhotoPrincipale(
+                if (publicId == null || urlPhoto == null) {
+                    throw new ServletException(
+                        "Cloudinary n'a pas retourné les informations de la photo."
+                    );
+                }
+
+
+                // 11. Enregistrer la nouvelle photo dans MySQL
+                String ancienPublicId;
+
+                try {
+
+                    ancienPublicId = photoDAO.remplacerPhotoPrincipale(
                         idMaison,
                         publicId,
                         urlPhoto
-                );
-                
-                if (ancienPublicId != null && !ancienPublicId.isEmpty()) {
+                    );
 
+                } catch (SQLException e) {
+
+                    // Supprimer la nouvelle photo si MySQL échoue
                     try {
                         CloudinaryConfig.getCloudinary().uploader().destroy(
-                                ancienPublicId,
-                                ObjectUtils.emptyMap()
+                            publicId,
+                            ObjectUtils.emptyMap()
+                        );
+                    } catch (Exception suppressionErreur) {
+                        getServletContext().log(
+                            "Impossible de supprimer la nouvelle photo Cloudinary.",
+                            suppressionErreur
+                        );
+                    }
+
+                    throw e;
+                }
+
+
+                // 12. Supprimer l'ancienne photo de Cloudinary
+                if (ancienPublicId != null
+                        && !ancienPublicId.isBlank()) {
+
+                    try {
+
+                        CloudinaryConfig.getCloudinary().uploader().destroy(
+                            ancienPublicId,
+                            ObjectUtils.emptyMap()
                         );
 
                     } catch (Exception e) {
+
                         getServletContext().log(
-                                "Impossible de supprimer l'ancienne photo Cloudinary.",
-                                e
+                            "Impossible de supprimer l'ancienne photo Cloudinary.",
+                            e
                         );
                     }
                 }
             }
-            
-            
-            response.sendRedirect(request.getContextPath()
-                    + "/adminMaison?modification=success");
-            
-            
-            
-            
-            
 
-           /* if (modifie) {
 
-                response.sendRedirect(
-                    request.getContextPath() + "/adminMaison?modification=success"
-                );
+            // 13. Redirection après modification
+            response.sendRedirect(
+                request.getContextPath()
+                + "/adminMaison?modification=success"
+            );
 
-            } else {
 
-                response.sendError(
-                    HttpServletResponse.SC_NOT_FOUND,
-                    "Aucune modification effectuée."
-                );
-            }
-          */
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
         } catch (NumberFormatException e) {
 
             response.sendError(
@@ -456,7 +481,8 @@ public class ModifierMaisonServlet extends HttpServlet {
         } catch (SQLException e) {
 
             throw new ServletException(
-                "Erreur lors de la modification de la maison.", e
+                "Erreur lors de la modification de la maison.",
+                e
             );
         }
     }
