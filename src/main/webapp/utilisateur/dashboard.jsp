@@ -4,6 +4,12 @@
 
 <%@ page import="java.util.List" %>
 <%@ page import="mg.tranomora.model.Maison" %>
+
+
+
+
+
+
 <%response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
   response.setHeader("Pragma", "no-cache");
   response.setDateHeader("Expires", 0); %>

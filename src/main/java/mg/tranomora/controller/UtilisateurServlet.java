@@ -56,7 +56,7 @@ public class UtilisateurServlet extends HttpServlet {
             
             
             request.setAttribute("maisons", maisons);
-            request.getRequestDispatcher("dashboard.jsp")
+            request.getRequestDispatcher("utilisateur/dashboard.jsp")
                    .forward(request, response);
 			
 		}catch (SQLException e) {

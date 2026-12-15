@@ -236,7 +236,8 @@ public static String remplacerPhotoPrincipale(
     try (Connection con = DBConnection.getConnexion()) {
 
         con.setAutoCommit(false);
-
+        
+        //On cherche le photo s'il existe , negatif s'il est vide
         try {
             int idPhoto = -1;
 
@@ -255,7 +256,8 @@ public static String remplacerPhotoPrincipale(
                 ps.setInt(1, idMaison);
                 ps.executeUpdate();
             }
-
+           
+            // Si la photo exite on modifie
             if (idPhoto > 0) {
 
                 try (PreparedStatement ps = con.prepareStatement(sqlModifier)) {

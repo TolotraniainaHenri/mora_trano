@@ -15,7 +15,7 @@ import java.util.List;
 public class MaisonDAO {
 	 private static final String SQL_MAISONS_ACCUEIL =
 		        "SELECT m.id_maison, m.titre, m.adress, m.ville, m.quartier, " +
-		        "m.prix, m.devise, m.superficie, m.nb_chambres, m.description, m.status, " +
+		        "m.prix, m.frais_reservation, m.devise, m.superficie, m.nb_chambres, m.description, m.status," +
 		        "m.latitude, m.longitude ," +  
 		        "(SELECT p.url_photo FROM photo p " +
 		        " WHERE p.id_maison = m.id_maison " +
@@ -41,6 +41,7 @@ public class MaisonDAO {
 	             m.ville,
 	             m.quartier,
 	             m.prix,
+	             m.frais_reservation,
 	             m.devise,
 	             m.superficie,
 	             m.nb_chambres,
@@ -91,7 +92,8 @@ public class MaisonDAO {
 	             maison.setQuartier(rs.getString("quartier"));
 
 	             maison.setPrix(rs.getBigDecimal("prix"));
-	             maison.setDevise(rs.getString("devise"));
+	             
+	             maison.setFraisReservation(rs.getBigDecimal("frais_reservation"));            maison.setDevise(rs.getString("devise"));
 	             maison.setSuperficie(rs.getBigDecimal("superficie"));
 
 	             maison.setNbChambres(
@@ -142,6 +144,7 @@ public class MaisonDAO {
                 maison.setVille(resultat.getString("ville"));
                 maison.setQuartier(resultat.getString("quartier"));
                 maison.setPrix(resultat.getBigDecimal("prix"));
+                maison.setFraisReservation(resultat.getBigDecimal("frais_reservation"));
                 maison.setDevise(resultat.getString("devise"));
                 maison.setSuperficie(resultat.getBigDecimal("superficie"));
                 maison.setLatitude(resultat.getBigDecimal("latitude"));
@@ -176,6 +179,7 @@ public class MaisonDAO {
 		            m.ville,
 		            m.quartier,
 		            m.prix,
+		            m.frais_reservation,
 		            m.devise,
 		            m.superficie,
 		            m.nb_chambres,
@@ -214,6 +218,7 @@ public class MaisonDAO {
 		                maison.setVille(rs.getString("ville"));
 		                maison.setQuartier(rs.getString("quartier"));
 		                maison.setPrix(rs.getBigDecimal("prix"));
+		                maison.setFraisReservation(rs.getBigDecimal("frais_reservation"));
 		                maison.setDevise(rs.getString("devise"));
 		                maison.setSuperficie(rs.getBigDecimal("superficie"));
 		                maison.setNbChambres(rs.getObject("nb_chambres", Integer.class));
@@ -243,6 +248,7 @@ public class MaisonDAO {
 		            ville = ?,
 		            quartier = ?,
 		            prix = ?,
+		            frais_reservation = ?,
 		            devise = ?,
 		            superficie = ?,
 		            nb_chambres = ?,
@@ -257,21 +263,21 @@ public class MaisonDAO {
 		    try (Connection con = DBConnection.getConnexion();
 		         PreparedStatement ps = con.prepareStatement(sql)) {
 
-		        ps.setObject(1, maison.getIdProprietaire());
-		        ps.setString(2, maison.getTitre());
-		        ps.setString(3, maison.getAdresse());
-		        ps.setString(4, maison.getVille());
-		        ps.setString(5, maison.getQuartier());
-		        ps.setBigDecimal(6, maison.getPrix());
-		        ps.setString(7, maison.getDevise());
-		        ps.setBigDecimal(8, maison.getSuperficie());
-		        ps.setObject(9, maison.getNbChambres());
-		        ps.setString(10, maison.getDescription());
-		        ps.setBigDecimal(11, maison.getLatitude());
-		        ps.setBigDecimal(12, maison.getLongitude());
-		        ps.setString(13, maison.getStatus());
-		        ps.setInt(14, maison.getIdMaison());
-
+		    	ps.setObject(1, maison.getIdProprietaire());
+		    	ps.setString(2, maison.getTitre());
+		    	ps.setString(3, maison.getAdresse());
+		    	ps.setString(4, maison.getVille());
+		    	ps.setString(5, maison.getQuartier());
+		    	ps.setBigDecimal(6, maison.getPrix());
+		    	ps.setBigDecimal(7, maison.getFraisReservation());
+		    	ps.setString(8, maison.getDevise());
+		    	ps.setBigDecimal(9, maison.getSuperficie());
+		    	ps.setObject(10, maison.getNbChambres());
+		    	ps.setString(11, maison.getDescription());
+		    	ps.setBigDecimal(12, maison.getLatitude());
+		    	ps.setBigDecimal(13, maison.getLongitude());
+		    	ps.setString(14, maison.getStatus());
+		    	ps.setInt(15, maison.getIdMaison());
 		        return ps.executeUpdate() > 0;
 		    }
 		}

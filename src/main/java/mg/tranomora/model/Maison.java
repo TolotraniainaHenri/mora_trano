@@ -11,6 +11,7 @@ public class Maison {
     private String ville;
     private String quartier;
     private BigDecimal prix;
+    private BigDecimal fraisReservation;
     private String devise;
     private BigDecimal superficie;
     private Integer nbChambres;
@@ -143,7 +144,13 @@ public class Maison {
     }
     
     
-    
+    public BigDecimal getFraisReservation() {
+        return fraisReservation;
+    }
+
+    public void setFraisReservation(BigDecimal fraisReservation) {
+        this.fraisReservation = fraisReservation;
+    }
     
     
     
@@ -164,6 +171,14 @@ public class Maison {
         if (superficie != null && superficie.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MaisonException("La superficie doit être supérieure à zéro.");
         }
+        
+        if (fraisReservation == null ||
+        	    fraisReservation.compareTo(BigDecimal.ZERO) < 0) {
+
+        	    throw new MaisonException(
+        	        "Les frais de réservation ne peuvent pas être négatifs."
+        	    );
+        	}
     	
     }
     

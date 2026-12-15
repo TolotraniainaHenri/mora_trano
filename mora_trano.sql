@@ -61,7 +61,7 @@ CREATE TABLE `client` (
   `tel` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `date_de_creation` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_client`),
-  KEY `id_utilisateur` (`id_utilisateur`),
+  UNIQUE KEY `uq_client_utilisateur` (`id_utilisateur`),
   CONSTRAINT `client_ibfk_1` FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -130,6 +130,7 @@ CREATE TABLE `maison` (
   `status` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT 'DISPONIBLE',
   `date_creation` datetime DEFAULT CURRENT_TIMESTAMP,
   `date_modification` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `frais_reservation` decimal(12,2) NOT NULL DEFAULT '0.00',
   PRIMARY KEY (`id_maison`),
   KEY `id_proprietaire` (`id_proprietaire`),
   CONSTRAINT `maison_ibfk_1` FOREIGN KEY (`id_proprietaire`) REFERENCES `proprietaire` (`id_proprietaire`)
@@ -142,7 +143,7 @@ CREATE TABLE `maison` (
 
 LOCK TABLES `maison` WRITE;
 /*!40000 ALTER TABLE `maison` DISABLE KEYS */;
-INSERT INTO `maison` VALUES (8,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,NULL,NULL,'Maison agréable avec terrasse et espaces bien aménagés.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-02 23:33:32','2026-12-08 23:27:09'),(10,3,'Maison de test','Lot II A 12','Antananarivo','Analamahitsy',800000.00,'Ar',120.00,3,NULL,NULL,'Maison de test pour vérifier le fonctionnement du site.',-18.8640000,47.5420000,'DISPONIBLE','2026-12-02 23:38:23','2026-12-08 23:27:27'),(11,3,'Maison moderne avec jardin','Lot II A 12','Antananarivo','Ivandry',1200000.00,'Ar',150.00,4,NULL,NULL,'Maison moderne et lumineuse avec jardin, ideale pour une famille.',-18.8720000,47.5280000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:32'),(12,3,'Maison familiale a etage','Lot IV B 25','Antananarivo','Analamahitsy',950000.00,'Ar',120.00,3,NULL,NULL,'Maison familiale spacieuse avec plusieurs chambres et un sejour confortable.',-18.8655000,47.5435000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:37'),(13,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,NULL,NULL,'Maison agreable avec terrasse et espaces bien amenages.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:42'),(14,3,'Maison confortable et lumineuse','Lot VI C 07','Antananarivo','Andoharanofotsy',700000.00,'Ar',90.00,2,NULL,NULL,'Maison confortable avec des pieces lumineuses, adaptee a un petit foyer.',-18.9850000,47.5350000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:46'),(15,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,4,1,'Maison agréable avec terrasse et espaces bien aménagés.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:27:54'),(16,3,'Maison de test','Lot II A 12','Antananarivo','Analamahitsy',800000.00,'Ar',120.00,3,4,1,'Maison de test pour vérifier le fonctionnement du site.',-18.8640000,47.5420000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:27:57'),(17,3,'Maison moderne avec jardin','Lot II A 12','Antananarivo','Ivandry',1200000.00,'Ar',150.00,4,5,1,'Maison moderne et lumineuse avec jardin, ideale pour une famille.',-18.8720000,47.5280000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:03'),(18,3,'Maison familiale a etage','Lot IV B 25','Antananarivo','Analamahitsy',950000.00,'Ar',120.00,3,4,1,'Maison familiale spacieuse avec plusieurs chambres et un sejour confortable.',-18.8655000,47.5435000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:08'),(19,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,4,1,'Maison agreable avec terrasse et espaces bien amenages.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:12'),(20,3,'Maison confortable et lumineuse','Lot VI C 07','Antananarivo','Andoharanofotsy',700000.00,'Ar',90.00,2,3,1,'Maison confortable avec des pieces lumineuses, adaptee a un petit foyer.',-18.9850000,47.5350000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:18');
+INSERT INTO `maison` VALUES (8,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,NULL,NULL,'Maison agréable avec terrasse et espaces bien aménagés.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-02 23:33:32','2026-12-08 23:27:09',0.00),(10,3,'Maison de test','Lot II A 12','Antananarivo','Analamahitsy',800000.00,'Ar',120.00,3,NULL,NULL,'Maison de test pour vérifier le fonctionnement du site.',-18.8640000,47.5420000,'DISPONIBLE','2026-12-02 23:38:23','2026-12-08 23:27:27',0.00),(11,3,'Maison moderne avec jardin','Lot II A 12','Antananarivo','Ivandry',1200000.00,'Ar',150.00,4,NULL,NULL,'Maison moderne et lumineuse avec jardin, ideale pour une famille.',-18.8720000,47.5280000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:32',0.00),(12,3,'Maison familiale a etage','Lot IV B 25','Antananarivo','Analamahitsy',950000.00,'Ar',120.00,3,NULL,NULL,'Maison familiale spacieuse avec plusieurs chambres et un sejour confortable.',-18.8655000,47.5435000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:37',0.00),(13,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,NULL,NULL,'Maison agreable avec terrasse et espaces bien amenages.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:42',0.00),(14,3,'Maison confortable et lumineuse','Lot VI C 07','Antananarivo','Andoharanofotsy',700000.00,'Ar',90.00,2,NULL,NULL,'Maison confortable avec des pieces lumineuses, adaptee a un petit foyer.',-18.9850000,47.5350000,'DISPONIBLE','2026-12-02 23:39:30','2026-12-08 23:27:46',0.00),(15,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',100.00,'EUR',100.00,3,4,1,'Maison agréable avec terrasse et espaces bien aménagés.',-18.8560000,47.4800000,'RESERVEE','2026-12-03 10:35:14','2026-12-13 01:37:29',0.00),(16,3,'Maison de test','Lot II A 12','Antananarivo','Analamahitsy',800000.00,'Ar',120.00,3,4,1,'Maison de test pour vérifier le fonctionnement du site.',-18.8640000,47.5420000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:27:57',0.00),(17,3,'Maison moderne avec jardin','Lot II A 12','Antananarivo','Ivandry',1200000.00,'Ar',150.00,4,5,1,'Maison moderne et lumineuse avec jardin, ideale pour une famille.',-18.8720000,47.5280000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:03',0.00),(18,3,'Maison familiale a etage','Lot IV B 25','Antananarivo','Analamahitsy',950000.00,'Ar',120.00,3,4,1,'Maison familiale spacieuse avec plusieurs chambres et un sejour confortable.',-18.8655000,47.5435000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:08',0.00),(19,3,'Maison avec terrasse','Lot V 18','Antananarivo','Ambohibao',800000.00,'Ar',100.00,3,4,1,'Maison agreable avec terrasse et espaces bien amenages.',-18.8560000,47.4800000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:12',0.00),(20,3,'Maison confortable et lumineuse','Lot VI C 07','Antananarivo','Andoharanofotsy',700000.00,'Ar',90.00,2,3,1,'Maison confortable avec des pieces lumineuses, adaptee a un petit foyer.',-18.9850000,47.5350000,'DISPONIBLE','2026-12-03 10:35:14','2026-12-08 23:28:18',0.00);
 /*!40000 ALTER TABLE `maison` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -204,7 +205,7 @@ CREATE TABLE `photo` (
 
 LOCK TABLES `photo` WRITE;
 /*!40000 ALTER TABLE `photo` DISABLE KEYS */;
-INSERT INTO `photo` VALUES (13,15,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison13.jpg',1,0),(14,15,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison22.jpg',2,0),(17,17,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242271/maison1.webp',1,1),(18,17,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242269/image25.jpg',2,0),(19,18,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242268/image26.webp',1,1),(20,18,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison24.webp',2,0),(21,19,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison13.jpg',1,1),(22,19,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison22.jpg',2,0),(23,20,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison12.webp',1,1),(24,20,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison23.jpg',2,0);
+INSERT INTO `photo` VALUES (13,15,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242269/image25.jpg',1,0),(14,15,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242271/maison1.webp',2,0),(17,17,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242267/maison24.webp',1,1),(18,17,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242267/maison22.jpg',2,0),(19,18,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242267/maison13.jpg',1,1),(20,18,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242267/maison12.webp',2,0),(21,19,NULL,'https://res.cloudinary.com/henri3101/image/upload/v1796242267/maison23.jpg',1,1),(22,19,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison22.jpg',2,0),(23,20,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison12.webp',1,1),(24,20,NULL,'https://res.cloudinary.com/qakaj4ef/image/upload/v1796242267/maison23.jpg',2,0);
 /*!40000 ALTER TABLE `photo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -223,7 +224,7 @@ CREATE TABLE `proprietaire` (
   `tel` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `adresse` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_proprietaire`),
-  KEY `id_utilisateur` (`id_utilisateur`),
+  UNIQUE KEY `uq_proprietaire_utilisateur` (`id_utilisateur`),
   CONSTRAINT `proprietaire_ibfk_1` FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -297,7 +298,7 @@ CREATE TABLE `utilisateur` (
 
 LOCK TABLES `utilisateur` WRITE;
 /*!40000 ALTER TABLE `utilisateur` DISABLE KEYS */;
-INSERT INTO `utilisateur` VALUES (1,'Jean Rakoto','jean@gmail.com','updatehash-1234','PROPRIETAIRE','NONACTIVE','2026-12-02 22:28:32',NULL),(2,'Marie Rasoanaivo','marie@gmail.com','hash_test_456','PROPRIETAIRE','ACTIF','2026-12-02 22:28:32',NULL),(5,NULL,'teste@gmail.com','$2a$12$kvfgOurVilyRQtmu/KAdC.vJmr3W1zGl4TEKfiHxDpRbCPRnhBTbC','UTILISATEUR','ACTIF','2026-12-05 14:24:16',NULL);
+INSERT INTO `utilisateur` VALUES (1,'Jean Rakoto','jean@gmail.com','updatehash-1234','UTILISATEUR','NONACTIVE','2026-12-02 22:28:32',NULL),(2,'Marie Rasoanaivo','marie@gmail.com','hash_test_456','UTILISATEUR','ACTIF','2026-12-02 22:28:32',NULL),(5,NULL,'teste@gmail.com','$2a$12$nje3XmwEde2Rgupx92ivI.ual1OaKVa24Q3eN7KDSBtFYQvLAZZqK','UTILISATEUR','ACTIF','2026-12-05 14:24:16',NULL);
 /*!40000 ALTER TABLE `utilisateur` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -310,4 +311,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 23:35:35
+-- Dump completed on 2026-12-15 22:22:59
