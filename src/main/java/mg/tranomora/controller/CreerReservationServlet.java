@@ -1,3 +1,4 @@
+
 package mg.tranomora.controller;
 
 import mg.tranomora.dao.ReservationDAO;
@@ -20,15 +21,12 @@ public class CreerReservationServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    		 throws ServletException, IOException {              
+           
 
         request.setCharacterEncoding("UTF-8");
-
         HttpSession session = request.getSession(false);
-
-        // Vérifier la connexion
         if (session == null ||
                 session.getAttribute("idUtilisateur") == null) {
 
@@ -38,11 +36,9 @@ public class CreerReservationServlet extends HttpServlet {
             return;
         }
 
-        // Vérifier le rôle
         String role = (String) session.getAttribute("role");
 
         if (!"UTILISATEUR".equals(role)) {
-
             response.sendError(
                 HttpServletResponse.SC_FORBIDDEN,
                 "Accès réservé aux utilisateurs."
@@ -52,29 +48,26 @@ public class CreerReservationServlet extends HttpServlet {
 
         try {
 
-            int idClient = (Integer) session.getAttribute("idUtilisateur");
+           
+            int idUtilisateur = (Integer) session.getAttribute("idUtilisateur");
+                         
+            ReservationDAO reservationDAO = new ReservationDAO();
+            int idClient =reservationDAO.trouverIdClientParUtilisateur(idUtilisateur);
+            
+            if (idClient <= 0) {
+                throw new IllegalArgumentException(
+                    "Votre profil client est introuvable. "
+                    + "Veuillez contacter l'administration."
+                );
+            }
 
-            // Récupération des données
-            int idMaison = Integer.parseInt(
-                request.getParameter("idMaison")
-            );
-
-            LocalDate dateDebut = LocalDate.parse(
-                request.getParameter("dateDebut")
-            );
-
-            LocalDate dateFin = LocalDate.parse(
-                request.getParameter("dateFin")
-            );
-
-            int nbPersonnes = Integer.parseInt(
-                request.getParameter("nbPersonnes")
-            );
-
+            int idMaison = Integer.parseInt(request.getParameter("idMaison"));                
+            LocalDate dateDebut = LocalDate.parse(request.getParameter("dateDebut"));               
+            LocalDate dateFin = LocalDate.parse(request.getParameter("dateFin") );                         
+            int nbPersonnes = Integer.parseInt( request.getParameter("nbPersonnes"));                          
             String message = request.getParameter("message");
             String modePaiement = request.getParameter("modePaiement");
-
-            // Vérification du mode de paiement
+    
             if (!"MVOLA".equals(modePaiement)
                     && !"ORANGE_MONEY".equals(modePaiement)
                     && !"AIRTEL_MONEY".equals(modePaiement)) {
@@ -84,9 +77,10 @@ public class CreerReservationServlet extends HttpServlet {
                 );
             }
 
-            // Création de la réservation
+            
+            
+            
             Reservation reservation = new Reservation();
-
             reservation.setIdMaison(idMaison);
             reservation.setIdClient(idClient);
             reservation.setDateDebut(dateDebut);
@@ -95,10 +89,9 @@ public class CreerReservationServlet extends HttpServlet {
             reservation.setMessage(message);
             reservation.setModePaiement(modePaiement);
 
-            // Enregistrement
-            ReservationDAO reservationDAO = new ReservationDAO();
-
-            boolean resultat = reservationDAO.creerReservation(reservation);
+            // 8. Enregistrer dans la base de données
+            boolean resultat =
+                reservationDAO.creerReservation(reservation);
 
             if (resultat) {
 
@@ -126,9 +119,10 @@ public class CreerReservationServlet extends HttpServlet {
 
             e.printStackTrace();
 
-           
-            session.setAttribute("messageErreur",
-                "Erreur SQL : " + e.getMessage());
+            session.setAttribute(
+                "messageErreur",
+                "Erreur SQL : " + e.getMessage()
+            );
 
         } catch (Exception e) {
 
@@ -140,9 +134,10 @@ public class CreerReservationServlet extends HttpServlet {
             );
         }
 
-        // Redirection après traitement
+        // 9. Redirection
         response.sendRedirect(
             request.getContextPath() + "/MesReservationsServlet"
         );
     }
+    
 }

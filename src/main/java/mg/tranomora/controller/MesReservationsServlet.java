@@ -26,9 +26,7 @@ public class MesReservationsServlet extends HttpServlet {
 	HttpSession session = request.getSession(false);
 
     if (session == null || session.getAttribute("idUtilisateur") == null) {
-        response.sendRedirect(
-            request.getContextPath() + "/login.jsp"
-        );
+        response.sendRedirect(request.getContextPath() + "/login.jsp" );
         return;
     }
     // Verifier le role 
@@ -40,7 +38,9 @@ public class MesReservationsServlet extends HttpServlet {
     }
 		try {
 			
-			int idClient = (Integer) session.getAttribute("idUtilisateur");
+			int idUtilisateur = (Integer) session.getAttribute("idUtilisateur");
+			//On trouve le vrais idClient
+			int idClient = reservationDAO.trouverIdClientParUtilisateur(idUtilisateur);
 			List<Reservation> reservations = reservationDAO.afficherReservationsParClient(idClient);
 			request.setAttribute("reservations", reservations);
 			request.getRequestDispatcher("/utilisateur/mes-reservation.jsp").forward(request, response);
