@@ -1,26 +1,6 @@
-/* =========================================
-   MORA TRANO - MODIFICATION MAISON
-========================================= */
-
-:root {
-    --orange: #fb542b;
-    --orange-hover: #e9431c;
-
-    --background: #101114;
-    --sidebar: #17181d;
-    --card: #1c1e24;
-    --card-hover: #24262e;
-
-    --border: #30323b;
-    --text: #f5f5f5;
-    --muted: #a1a1aa;
-
-    --green: #22c55e;
-    --blue: #3b82f6;
-    --red: #ef4444;
-}
-
-/* RESET */
+/* ================================
+   CONFIGURATION GENERALE
+================================ */
 
 * {
     margin: 0;
@@ -29,118 +9,137 @@
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
     min-height: 100vh;
 }
 
-/* CONTENEUR PRINCIPAL */
+
+/* ================================
+   CONTENEUR PRINCIPAL
+================================ */
 
 .edit-container {
     width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 35px 25px 60px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 18px 25px;
 }
 
-/* HEADER */
+
+/* ================================
+   EN-TETE
+================================ */
 
 .edit-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
+    margin-bottom: 15px;
 }
 
 .edit-header h1 {
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 700;
-    margin-bottom: 8px;
+    color: #0f172a;
+    margin-bottom: 4px;
 }
 
 .edit-header h1 i {
-    color: var(--orange);
-    margin-right: 10px;
+    color: #16a34a;
+    margin-right: 8px;
 }
 
 .edit-header p {
-    color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
+    color: #64748b;
 }
-
-/* BOUTON RETOUR */
 
 .btn-back {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 11px 18px;
-
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-
-    color: var(--text);
+    gap: 8px;
+    padding: 9px 15px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #334155;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-
-    transition: 0.25s;
+    transition: 0.2s;
 }
 
 .btn-back:hover {
-    background: var(--card-hover);
-    border-color: var(--orange);
-    color: var(--orange);
+    background: #f8fafc;
 }
 
-/* FORMULAIRE */
+
+/* ================================
+   FORMULAIRE
+================================ */
 
 .edit-form {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* SECTIONS */
+
+/* ================================
+   DISPOSITION EN DEUX COLONNES
+================================ */
+
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: start;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* ================================
+   SECTIONS
+================================ */
 
 .form-section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 27px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 13px;
 }
 
 .form-section h2 {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
-    font-size: 18px;
-    font-weight: 650;
-
-    padding-bottom: 17px;
-    margin-bottom: 23px;
-
-    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: #0f172a;
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .form-section h2 i {
-    color: var(--orange);
-    font-size: 17px;
+    color: #16a34a;
+    margin-right: 7px;
 }
 
-/* GROUPES DE CHAMPS */
+
+/* ================================
+   CHAMPS
+================================ */
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    min-width: 0;
 }
 
 .form-group:last-child {
@@ -148,230 +147,209 @@ body {
 }
 
 .form-group label {
-    font-size: 13px;
-    color: #d4d4d8;
+    font-size: 12px;
     font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
 }
-
-/* INPUTS ET SELECT */
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 13px 14px;
-
-    background: #14151a;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
-    color: var(--text);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
     font-family: inherit;
-    font-size: 14px;
-
+    font-size: 13px;
+    color: #1e293b;
+    background: #ffffff;
     outline: none;
-    transition: border-color 0.25s, box-shadow 0.25s;
+    transition: 0.2s;
+}
+
+.form-group input,
+.form-group select {
+    height: 36px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 65px;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(251, 84, 43, 0.12);
+    border-color: #16a34a;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.10);
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #71717a;
+.form-group small {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 4px;
 }
 
-.form-group select {
-    cursor: pointer;
-}
 
-.form-group select option {
-    background: var(--card);
-    color: var(--text);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-    line-height: 1.6;
-}
-
-/* DISPOSITION EN LIGNE */
+/* ================================
+   CHAMPS EN LIGNE
+================================ */
 
 .form-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
-/* PHOTO ACTUELLE */
+
+/* ================================
+   PHOTO
+================================ */
+
+.photo-section {
+    min-height: 180px;
+}
 
 .current-photo {
     width: 100%;
-    max-width: 360px;
-    height: 220px;
-
+    height: 130px;
     overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-
-    background: #14151a;
+    border-radius: 7px;
+    background: #f1f5f9;
+    margin-bottom: 8px;
 }
 
 .current-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-
-    transition: transform 0.35s;
-}
-
-.current-photo:hover img {
-    transform: scale(1.04);
 }
 
 .no-photo {
-    display: inline-block;
-    padding: 18px;
-    background: #14151a;
-    border: 1px dashed var(--border);
-    border-radius: 9px;
-    color: var(--muted);
-    font-size: 13px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
 }
 
 .photo-info {
-    margin-top: 13px;
-    color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 10px;
 }
 
-/* ACTIONS */
+
+/* ================================
+   BOUTONS D'ACTION
+================================ */
 
 .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 13px;
+    gap: 10px;
 
-    padding: 20px 0;
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #e2e8f0;
+
+    margin: 15px -15px -15px;
+    padding: 12px 15px;
+
+    border-radius: 0 0 12px 12px;
 }
 
-/* BOUTON ANNULER */
-
-.btn-cancel {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 13px 23px;
-
-    border: 1px solid var(--border);
-    border-radius: 9px;
-
-    color: var(--text);
-    background: var(--card);
-
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-
-    transition: 0.25s;
-}
-
-.btn-cancel:hover {
-    background: var(--card-hover);
-    border-color: #777;
-}
-
-/* BOUTON ENREGISTRER */
-
+.btn-cancel,
 .btn-save {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
 
-    padding: 13px 24px;
+    padding: 10px 17px;
+    border-radius: 7px;
 
-    border: none;
-    border-radius: 9px;
-
-    background: var(--orange);
-    color: white;
-
-    font-size: 14px;
-    font-weight: 700;
-
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
-    transition: 0.25s;
+    transition: 0.2s;
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+.btn-save {
+    background: #16a34a;
+    color: white;
+    border: none;
 }
 
 .btn-save:hover {
-    background: var(--orange-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(251, 84, 43, 0.22);
+    background: #15803d;
 }
 
-.btn-save:active {
-    transform: translateY(0);
-}
 
-/* RESPONSIVE TABLETTE */
+/* ================================
+   ECRANS MOYENS
+================================ */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 1000px) {
 
     .edit-container {
-        padding: 25px 18px 40px;
+        padding: 15px;
     }
+
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ================================
+   TELEPHONES
+================================ */
+
+@media screen and (max-width: 600px) {
 
     .edit-header {
         align-items: flex-start;
+        gap: 10px;
     }
 
     .edit-header h1 {
-        font-size: 23px;
+        font-size: 20px;
     }
 
-    .form-section {
-        padding: 22px;
-    }
-
-}
-
-/* RESPONSIVE MOBILE */
-
-@media (max-width: 576px) {
-
-    .edit-container {
-        padding: 20px 13px 35px;
-    }
-
-    .edit-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .edit-header h1 {
-        font-size: 21px;
+    .edit-header p {
+        font-size: 12px;
     }
 
     .btn-back {
-        justify-content: center;
+        padding: 8px 10px;
+        font-size: 11px;
     }
 
-    .form-section {
-        padding: 18px;
-        border-radius: 11px;
+    .edit-container {
+        padding: 10px;
     }
 
-    .form-section h2 {
-        font-size: 16px;
+    .edit-form {
+        padding: 10px;
     }
 
     .form-row {
@@ -379,20 +357,18 @@ body {
         gap: 0;
     }
 
-    .current-photo {
-        max-width: 100%;
-        height: 200px;
-    }
-
     .form-actions {
         flex-direction: column-reverse;
         align-items: stretch;
+        margin-left: -10px;
+        margin-right: -10px;
+        margin-bottom: -10px;
+        padding: 10px;
     }
 
     .btn-cancel,
     .btn-save {
         width: 100%;
-        justify-content: center;
     }
 
 }

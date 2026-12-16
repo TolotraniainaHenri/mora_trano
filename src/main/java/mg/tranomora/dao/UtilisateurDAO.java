@@ -184,30 +184,94 @@ public class UtilisateurDAO {
 		}
 		return check;
 	}
+	public static boolean emailExiste(String email) {
+	    String sql = "SELECT id_utilisateur FROM utilisateur WHERE email = ?";
+
+	    try (Connection con = DBConnection.getConnexion();
+	         PreparedStatement ps = con.prepareStatement(sql)) {
+
+	        ps.setString(1, email);
+
+	        try (ResultSet rs = ps.executeQuery()) {
+	            return rs.next();
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
 	public static boolean addUtilisateur(String email, String tel, String mot_de_passe_hash) {
-		boolean check= false;
-		String sql = "INSERT INTO utilisateur(email,tel,mot_de_passe_hash) VALUES (?, ?, ? )";
-		
-		try(Connection con = DBConnection.getConnexion();
-			PreparedStatement ps=con.prepareStatement(sql)
-				){
-		
-			ps.setString(1, email);
-			ps.setString(2, tel);
-			ps.setString(3, mot_de_passe_hash);
-			
-			int resultat = ps.executeUpdate();
-			if(resultat > 0) {
-				check = true;
-			}else {
-				check = false;
-			}	
-			
-		}catch(SQLException e) {
-			System.out.println(e);
-		}
-		
-		return check;
+
+	    String sqlUtilisateur =
+	        "INSERT INTO utilisateur (email, tel, mot_de_passe_hash, role) "
+	        + "VALUES (?, ?, ?, 'UTILISATEUR')";
+
+	    String sqlClient =
+	        "INSERT INTO client (id_utilisateur, nom, email, tel) "
+	        + "VALUES (?, NULL, ?, ?)";
+
+	    try (Connection con = DBConnection.getConnexion()) {
+
+	        con.setAutoCommit(false);
+
+	        try {
+	            int idUtilisateur;
+
+	            // 1. Création du compte utilisateur
+	            try (PreparedStatement ps = con.prepareStatement(
+	                    sqlUtilisateur, Statement.RETURN_GENERATED_KEYS)) {
+
+	                ps.setString(1, email);
+	                ps.setString(2, tel);
+	                ps.setString(3, mot_de_passe_hash);
+
+	                int resultat = ps.executeUpdate();
+
+	                if (resultat == 0) {
+	                    con.rollback();
+	                    return false;
+	                }
+
+	                try (ResultSet rs = ps.getGeneratedKeys()) {
+	                    if (!rs.next()) {
+	                        throw new SQLException(
+	                            "Impossible de récupérer l'identifiant utilisateur."
+	                        );
+	                    }
+
+	                    idUtilisateur = rs.getInt(1);
+	                }
+	            }
+
+	            // 2. Création du profil client lié au compte
+	            try (PreparedStatement ps = con.prepareStatement(sqlClient)) {
+
+	                ps.setInt(1, idUtilisateur);
+	                ps.setString(2, email);
+	                ps.setString(3, tel);
+
+	                ps.executeUpdate();
+	            }
+
+	            // 3. Validation des deux insertions
+	            con.commit();
+	            return true;
+
+	        } catch (SQLException e) {
+	            con.rollback();
+	            e.printStackTrace();
+	            return false;
+
+	        } finally {
+	            con.setAutoCommit(true);
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 	public static boolean updateUtlisateurByIdStatut(int id, String statut){
 		boolean check = false;

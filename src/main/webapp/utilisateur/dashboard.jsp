@@ -133,9 +133,9 @@
 
         <a href="#carte">Carte</a>
 
-        <a href="<%= ctx %>/utilisateur/reservations">
-            Mes réservations
-        </a>
+       <a href="${pageContext.request.contextPath}/MesReservationsServlet">
+          Mes réservations
+       </a>
 
         <a href="#contact">Contact</a>
     </nav>

@@ -111,7 +111,8 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-
+    
+            
         :root {
             --bg: #111113;
             --surface: #1c1c20;
@@ -1035,7 +1036,177 @@
         </section>
 
     </div>
+    
+<!-- =====================================
+     FORMULAIRE DE RESERVATION
+===================================== -->
 
+<section class="reservation-card">
+
+    <div class="reservation-header">
+
+        <i class="fa-solid fa-calendar-check"></i>
+
+        <h2>Réserver cette maison</h2>
+
+    </div>
+
+    <p class="reservation-intro">
+        Remplissez ce formulaire pour envoyer votre demande
+        de réservation à l'administration de Trano Mora.
+    </p>
+
+
+    <!-- FRAIS DE RESERVATION -->
+
+    <div class="reservation-price">
+
+        <span>Frais de réservation</span>
+
+        <strong>
+            <%= maison.getFraisReservation() != null
+                ? formaterPrix(maison.getFraisReservation()) + " " + esc(maison.getDevise())
+                : "Non définis" %>
+        </strong>
+
+    </div>
+
+
+    <!-- FORMULAIRE -->
+
+    <form action="<%= ctx %>/reservation/creer"  method="post" class="reservation-form">
+         
+        <!-- Identifiant de la maison -->
+
+        <input type="hidden"
+               name="idMaison"
+               value="<%= maison.getIdMaison() %>">
+
+
+        <!-- DATES -->
+
+        <div class="date-grid">
+
+            <div class="form-group">
+
+                <label for="dateDebut">
+                    Date de début *
+                </label>
+
+                <input type="date"
+                       id="dateDebut"
+                       name="dateDebut"
+                       required>
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="dateFin">
+                    Date de fin *
+                </label>
+
+                <input type="date"
+                       id="dateFin"
+                       name="dateFin"
+                       required>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOMBRE DE PERSONNES -->
+
+        <div class="form-group">
+
+            <label for="nbPersonnes">
+                Nombre de personnes *
+            </label>
+
+            <input type="number"
+                   id="nbPersonnes"
+                   name="nbPersonnes"
+                   min="1"
+                   max="50"
+                   value="1"
+                   required>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div class="form-group">
+
+            <label for="message">
+                Message destiné au propriétaire
+            </label>
+
+            <textarea id="message"
+                      name="message"
+                      maxlength="1000"
+                      placeholder="Présentez votre demande au propriétaire..."></textarea>
+
+        </div>
+
+
+        <!-- MODE DE PAIEMENT -->
+
+        <div class="form-group">
+
+            <label for="modePaiement">
+                Mode de paiement *
+            </label>
+
+            <select id="modePaiement"
+                    name="modePaiement"
+                    required>
+
+                <option value=""> Choisir un mode de paiement</option>
+
+                <option value="MVOLA">MVola</option>
+
+                <option value="ORANGE_MONEY">Orange Money</option>
+
+                <option value="AIRTEL_MONEY">Airtel Money</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- BOUTON -->
+
+        <button type="submit" class="btn-reservation">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Envoyer ma demande
+
+        </button>
+
+
+        <p class="reservation-note">
+            Votre demande sera examinée par l'administration.
+            La réservation sera confirmée après vérification
+            de votre paiements
+        </p>
+         <% String messageSucces = (String) session.getAttribute("messageSucces"); %>
+         <%  String messageErreur = (String) session.getAttribute("messageErreur"); %>
+         <% if ( messageSucces != null){ %>
+        	 
+          <p class="reservation-note"> <%=messageSucces%> </p>
+        
+          <% } %> 
+           <% if ( messageErreur != null){ %>
+          <p class="reservation-note"> <%=messageErreur%> </p>
+          <% } %> 
+          
+          
+    </form>
+
+</section>
 </main>
 
 
@@ -1053,8 +1224,6 @@
 <!-- LEAFLET -->
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-
 <script>
 
     /* ============================
@@ -1211,6 +1380,44 @@
         marker.bindPopup(popup).openPopup();
 
     })();
+    /* =====================================
+    VALIDATION DES DATES DE RESERVATION
+ ===================================== */
+
+ const dateDebut = document.getElementById("dateDebut");
+ const dateFin = document.getElementById("dateFin");
+
+ const aujourdHui = new Date();
+
+ const annee = aujourdHui.getFullYear();
+ const mois = String(aujourdHui.getMonth() + 1).padStart(2, "0");
+ const jour = String(aujourdHui.getDate()).padStart(2, "0");
+
+ const dateMinimum = `${annee}-${mois}-${jour}`;
+
+ dateDebut.min = dateMinimum;
+
+ dateDebut.addEventListener("change", function() {
+
+     dateFin.min = dateDebut.value;
+
+     if (dateFin.value && dateFin.value <= dateDebut.value) {
+         dateFin.value = "";
+     }
+
+ });
+
+ document.querySelector(".reservation-form").addEventListener("submit", function(e) {
+
+     if (dateFin.value <= dateDebut.value) {
+
+         e.preventDefault();
+
+         alert("La date de fin doit être après la date de début.");
+
+     }
+
+ });
 
 </script>
 
