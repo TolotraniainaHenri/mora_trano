@@ -26,6 +26,18 @@ public class Reservation {
 
     private LocalDateTime dateCreation;
     private LocalDateTime datePaiement;
+    
+    
+    
+    private String nomClient;
+    private String emailClient;
+    private String telClient;
+    private String titreMaison;
+    private String nomProprietaire;
+    private String telProprietaire;
+    
+    
+    
 
     // Constructeur vide
     public Reservation() {
@@ -143,5 +155,54 @@ public class Reservation {
 
     public void setDatePaiement(LocalDateTime datePaiement) {
         this.datePaiement = datePaiement;
+    }
+    
+    
+    public String getNomClient() {
+        return nomClient;
+    }
+
+    public void setNomClient(String nomClient) {
+        this.nomClient = nomClient;
+    }
+
+    public String getEmailClient() {
+        return emailClient;
+    }
+
+    public void setEmailClient(String emailClient) {
+        this.emailClient = emailClient;
+    }
+
+    public String getTelClient() {
+        return telClient;
+    }
+
+    public void setTelClient(String telClient) {
+        this.telClient = telClient;
+    }
+
+    public String getTitreMaison() {
+        return titreMaison;
+    }
+
+    public void setTitreMaison(String titreMaison) {
+        this.titreMaison = titreMaison;
+    }
+
+    public String getNomProprietaire() {
+        return nomProprietaire;
+    }
+
+    public void setNomProprietaire(String nomProprietaire) {
+        this.nomProprietaire = nomProprietaire;
+    }
+
+    public String getTelProprietaire() {
+        return telProprietaire;
+    }
+
+    public void setTelProprietaire(String telProprietaire) {
+        this.telProprietaire = telProprietaire;
     }
 }
