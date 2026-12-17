@@ -34,13 +34,12 @@ public class AdminMaisonServlet extends HttpServlet {
 
         if (session == null || session.getAttribute("email") == null) {
 
-            response.sendRedirect(request.getContextPath() + "/login.jsp"
-
-            );
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+           
             return;
         }
 
-        // Vérification du rôle et du statut
+        // VERIFICATION ROLE ET STATUS
         String role = (String) session.getAttribute("role");
         String statut = (String) session.getAttribute("statut");
 
@@ -55,13 +54,11 @@ public class AdminMaisonServlet extends HttpServlet {
 
         try {
 
-            // Récupération des maisons
-            List<Maison> maisons =
-                maisonService.listerToutesLesMaisons();
-
-            // Calcul des statistiques
+            // RECUPERATION DES MAISONS
+            List<Maison> maisons = maisonService.listerToutesLesMaisons();
+                
+            // CALCUL DES STATISTIQUES
             int totalMaisons = maisons.size();
-
             long disponibles = maisons.stream()
                 .filter(m -> "DISPONIBLE".equalsIgnoreCase(m.getStatus()))
                 .count();
@@ -77,7 +74,7 @@ public class AdminMaisonServlet extends HttpServlet {
                     || "INACTIVE".equalsIgnoreCase(m.getStatus()))
                 .count();
 
-            // Transmission à la JSP
+            // TRANSMISSION  A JSP
             request.setAttribute("maisons", maisons);
 
             request.setAttribute("totalMaisons", totalMaisons);
@@ -85,17 +82,13 @@ public class AdminMaisonServlet extends HttpServlet {
             request.setAttribute("maisonsReservees", reservees);
             request.setAttribute("maisonsDesactivees", desactivees);
 
-            // Affichage
-            request.getRequestDispatcher(
-                "/admin/maisons.jsp"
-            ).forward(request, response);
-
+            // AFFICHAGE
+            request.getRequestDispatcher( "/admin/maisons.jsp" ).forward(request, response);
+                        
         } catch (SQLException e) {
 
-            throw new ServletException(
-                "Erreur lors du chargement de la gestion des maisons.",
-                e
-            );
+            throw new ServletException("Erreur lors du chargement de la gestion des maisons.", e);
+                        
         }
     }
 }

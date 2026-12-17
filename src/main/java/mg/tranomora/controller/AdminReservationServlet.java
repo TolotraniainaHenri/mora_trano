@@ -1,6 +1,6 @@
 package mg.tranomora.controller;
 
-import mg.tranomora.dao.ReservationDAO;
+import mg.tranomora.service.AdminReservationService;
 import mg.tranomora.model.Reservation;
 
 import jakarta.servlet.ServletException;
@@ -17,98 +17,90 @@ import java.util.List;
 @WebServlet("/admin/reservations")
 public class AdminReservationServlet extends HttpServlet {
 
-    private ReservationDAO reservationDAO;
+    private static final long serialVersionUID = 1L;
+    private AdminReservationService reservationService;
 
     @Override
     public void init() {
-        reservationDAO = new ReservationDAO();
+        reservationService = new AdminReservationService();
     }
 
-    // Afficher toutes les réservations
+    // AFFICHER TOUS LES RESERVATIONS
     @Override
-    protected void doGet(HttpServletRequest request,HttpServletResponse response)
-    		throws ServletException, IOException {            
-            
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    		  throws ServletException, IOException {
+
+                       
         HttpSession session = request.getSession(false);
 
-        // Vérifier la connexion
+        // VERIFICATION DE SESSION
         if (session == null || session.getAttribute("email") == null) {
-            response.sendRedirect(
-                request.getContextPath() + "/login.jsp"
-            );
+
+            response.sendRedirect( request.getContextPath() + "/login.jsp");          
             return;
         }
 
-        // Vérifier le rôle ADMIN
+        // VERIFIER LE ROLE DE L'ADMIN
         String role = (String) session.getAttribute("role");
         String statut = (String) session.getAttribute("statut");
 
         if (!"ADMIN".equals(role) || !"ACTIF".equals(statut)) {
-            response.sendError(
-                HttpServletResponse.SC_FORBIDDEN,
-                "Accès réservé aux administrateurs actifs."
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Accès réservé aux administrateurs actifs."                              
             );
             return;
         }
 
         try {
 
-            List<Reservation> reservations =
-                reservationDAO.afficherToutesLesReservations();
+            // RECUPERER TOUS LES RESERVATIONS
+            List<Reservation> reservations = reservationService.afficherToutesLesReservations();
+                
 
+            // EVOIE LE DONNEE A JSP
             request.setAttribute("reservations", reservations);
 
-            request.getRequestDispatcher("/admin/reservations.jsp" ).forward(request, response);
-                
-           
+            // AFFICHE  LA PAGE
+            request.getRequestDispatcher( "/admin/reservations.jsp"  ).forward(request, response);
+                        
         } catch (SQLException e) {
 
-            throw new ServletException(
-                "Erreur lors du chargement des réservations.",
-                e
-            );
+            throw new ServletException("Erreur lors du chargement des réservations.",e);
+                
         }
     }
 
-    // Confirmer ou refuser une réservation
+    // CONFIRMER OU REFUSER UNE RESERVATION
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-    		throws ServletException, IOException {
-            
+    protected void doPost(HttpServletRequest request,HttpServletResponse response)
+    		 throws ServletException, IOException {
+                         
         HttpSession session = request.getSession(false);
 
-        // Vérifier la connexion
+        // VERIFIER LA SESSION
         if (session == null || session.getAttribute("email") == null) {
-            response.sendRedirect(
-                request.getContextPath() + "/login.jsp"
-            );
+
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
 
-        // Vérifier le rôle ADMIN
+        // VERIFIER LE ROLE DE L' ADMIN
         String role = (String) session.getAttribute("role");
         String statut = (String) session.getAttribute("statut");
 
         if (!"ADMIN".equals(role) || !"ACTIF".equals(statut)) {
-            response.sendError(
-                HttpServletResponse.SC_FORBIDDEN,
-                "Accès réservé aux administrateurs actifs."
+
+            response.sendError( HttpServletResponse.SC_FORBIDDEN, "Accès réservé aux administrateurs actifs."       
             );
             return;
         }
 
         try {
 
-            int idReservation = Integer.parseInt(
-                request.getParameter("idReservation")
-            );
-
+            int idReservation = Integer.parseInt(request.getParameter("idReservation"));
             String action = request.getParameter("action");
 
             if (idReservation <= 0 || action == null) {
-                throw new IllegalArgumentException(
-                    "Informations invalides."
-                );
+                throw new IllegalArgumentException( "Informations invalides.");
             }
 
             boolean resultat;
@@ -116,40 +108,28 @@ public class AdminReservationServlet extends HttpServlet {
             switch (action) {
 
                 case "confirmer":
-
-                    resultat = reservationDAO
-                        .confirmerPaiementEtAccepter(idReservation);
-
+                    resultat = reservationService.confirmerPaiementEtAccepter(idReservation);
                     if (resultat) {
                         session.setAttribute(
                             "messageSucces",
                             "Paiement confirmé et réservation acceptée."
                         );
                     }
-
                     break;
-
+                    
                 case "refuser":
-
-                    resultat = reservationDAO
-                        .refuserReservation(idReservation);
-
+                    resultat = reservationService.refuserReservation(idReservation);
                     if (resultat) {
                         session.setAttribute(
                             "messageSucces",
                             "Réservation refusée."
                         );
                     }
-
                     break;
 
                 default:
-
-                    throw new IllegalArgumentException(
-                        "Action inconnue."
-                    );
+                    throw new IllegalArgumentException( "Action inconnue.");
             }
-
             if (!resultat) {
                 session.setAttribute(
                     "messageErreur",
@@ -166,9 +146,13 @@ public class AdminReservationServlet extends HttpServlet {
 
         } catch (SQLException e) {
 
+            getServletContext().log(
+                "Erreur lors du traitement de la réservation.", e
+            );
+
             session.setAttribute(
                 "messageErreur",
-                "Erreur : " + e.getMessage()
+                "Une erreur est survenue lors du traitement."
             );
         }
 

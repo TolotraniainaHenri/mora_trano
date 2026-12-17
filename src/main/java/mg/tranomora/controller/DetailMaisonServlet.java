@@ -44,17 +44,10 @@ public class DetailMaisonServlet extends HttpServlet {
     		    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
     	     	return;
     	       }
-    		   	
-    		   	
            		request.setAttribute("photos", photos);
            		request.setAttribute("maison", maison);
            		
-           		
-           		request.getRequestDispatcher("/detail-maison.jsp")
-           	        .forward(request, response);
-    	 
-    	
-    
+           		request.getRequestDispatcher("/detail-maison.jsp").forward(request, response);
     	
     	     }catch (NumberFormatException e ) {
     	   

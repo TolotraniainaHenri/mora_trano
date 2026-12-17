@@ -1,7 +1,7 @@
 package mg.tranomora.controller;
-import mg.tranomora.dao.ProprietaireDAO;
-import mg.tranomora.model.Proprietaire;
 
+import mg.tranomora.service.AdminProprietaireService;
+import mg.tranomora.model.Proprietaire;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -9,87 +9,78 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
-
-
 import java.sql.SQLException;
 import java.util.List;
 
-
 @WebServlet("/adminProprietaire")
 public class AdminProprietaireServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-       
-   
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
 
-		        HttpSession session = request.getSession(false);
+    private static final long serialVersionUID = 1L;
+    private AdminProprietaireService proprietaireService;
 
-		       
-		        if (session == null || session.getAttribute("email") == null) {
-		            response.sendRedirect(
-		                request.getContextPath() + "/connexion"
-		            );
-		            return;
-		        }
+    @Override
+    public void init() {
+        proprietaireService = new AdminProprietaireService();
+    }
 
-		       
-		        String role = (String) session.getAttribute("role");
-		        String statut = (String) session.getAttribute("statut");
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    		 throws ServletException, IOException {
+                        
+        // VERIFICATION DE SESSION
+        HttpSession session = request.getSession(false);
 
-		        if (!"ADMIN".equalsIgnoreCase(role)
-		                || !"ACTIF".equalsIgnoreCase(statut)) {
+        if (session == null || session.getAttribute("email") == null) {
 
-		            response.sendRedirect(
-		                request.getContextPath() + "/connexion"
-		            );
-		            return;
-		        }
-		        
-		        
-		        
+            response.sendRedirect(request.getContextPath() + "/connexion" );                       
+            return;
+        }
 
-		        try {
-		           
-		            List<Proprietaire> proprietaires = ProprietaireDAO.listerTousLesProprietaires();
+        // VERIFICATION DE ROLE ET STATUS
+        String role = (String) session.getAttribute("role");
+        String statut = (String) session.getAttribute("statut");
 
-		            int totalProprietaires = proprietaires.size();
-		            int proprietairesActifs = 0;
-		            int proprietairesInactifs = 0;
+        if (!"ADMIN".equalsIgnoreCase(role) || !"ACTIF".equalsIgnoreCase(statut)) {             
+            response.sendRedirect( request.getContextPath() + "/connexion");                          
+            return;
+        }
 
-		           
-		            for (Proprietaire p : proprietaires) {
+        try {
 
-		                String etat = p.getStatut();
+            // RECUPERATION DES PROPRIETAIRES
+            List<Proprietaire> proprietaires =
+                proprietaireService.listerTousLesProprietaires();
 
-		                if ("ACTIF".equalsIgnoreCase(etat)) {
-		                    proprietairesActifs++;
-		                } else {
-		                    proprietairesInactifs++;
-		                }
-		            }
+            // STATISTIQUE
+            int totalProprietaires = proprietaires.size();
+            int proprietairesActifs = 0;
+            int proprietairesInactifs = 0;
 
-		              
-		            
-		            request.setAttribute("proprietaires", proprietaires);
-		            request.setAttribute("totalProprietaires", totalProprietaires);
-		            request.setAttribute("proprietairesActifs", proprietairesActifs);
-		            request.setAttribute("proprietairesInactifs", proprietairesInactifs);
+            for (Proprietaire p : proprietaires) {
 
-		            request.getRequestDispatcher(
-		                "/admin/proprietaires.jsp"
-		            ).forward(request, response);
+                String etat = p.getStatut();
 
-		        } catch (SQLException e) {
-		            throw new ServletException(
-		                "Erreur lors du chargement des propriétaires.", e
-		            );
-		        }
-	
-		
-	}
+                if ("ACTIF".equalsIgnoreCase(etat)) {
+                    proprietairesActifs++;
+                } else {
+                    proprietairesInactifs++;
+                }
+            }
 
-	
+            // TRANSMISSION A LA JSP
+            request.setAttribute("proprietaires", proprietaires);
+            request.setAttribute("totalProprietaires", totalProprietaires);
+            request.setAttribute("proprietairesActifs", proprietairesActifs);
+            request.setAttribute("proprietairesInactifs", proprietairesInactifs);
 
+            // AFFICHAGE
+            request.getRequestDispatcher("/admin/proprietaires.jsp").forward(request, response);
+         
+        } catch (SQLException e) {
+
+            throw new ServletException("Erreur lors du chargement des propriétaires.", e);                  
+        }
+    }
 }
