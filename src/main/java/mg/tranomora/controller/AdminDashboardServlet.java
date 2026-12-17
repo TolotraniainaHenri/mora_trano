@@ -1,7 +1,6 @@
-
 package mg.tranomora.controller;
 
-import mg.tranomora.dao.AdminDashboardDAO;
+import mg.tranomora.service.AdminDashboardService;
 import mg.tranomora.model.Maison;
 
 import jakarta.servlet.ServletException;
@@ -18,29 +17,28 @@ import java.util.List;
 @WebServlet("/adminDashboard")
 public class AdminDashboardServlet extends HttpServlet {
 
-    private AdminDashboardDAO dashboardDAO;
+    private AdminDashboardService dashboardService;
 
     @Override
     public void init() {
-        dashboardDAO = new AdminDashboardDAO();
+        dashboardService = new AdminDashboardService();
     }
 
     @Override
-    protected void doGet( HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-           
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    		 throws ServletException, IOException {
+    	
         HttpSession session = request.getSession(false);
-
-        // Vérification de connexion
-        if (session == null
-                || session.getAttribute("email") == null) {
+        
+        if (session == null || session.getAttribute("email") == null) {
 
             response.sendRedirect(
                 request.getContextPath() + "/login.jsp"
             );
             return;
         }
-
-        // Vérification du rôle
+ 
+         // VERIFICATION DE ROLE
         String role = (String) session.getAttribute("role");
         String statut = (String) session.getAttribute("statut");
 
@@ -56,59 +54,38 @@ public class AdminDashboardServlet extends HttpServlet {
         try {
 
             // Statistiques
-            request.setAttribute(
-                "totalMaisons",
-                dashboardDAO.compterMaisons()
-            );
+            int totalMaisons = dashboardService.compterMaisons();
+            int maisonsDisponibles = dashboardService.compterMaisonsDisponibles();
+            int maisonsReservees = dashboardService.compterMaisonsReservees();
 
-            request.setAttribute(
-                "maisonsDisponibles",
-                dashboardDAO.compterMaisonsDisponibles()
-            );
-
-            request.setAttribute(
-                "maisonsReservees",
-                dashboardDAO.compterMaisonsReservees()
-            );
-
-            request.setAttribute(
-                "totalUtilisateurs",
-                dashboardDAO.compterUtilisateurs()
-            );
-
-            request.setAttribute(
-                "totalProprietaires",
-                dashboardDAO.compterProprietaires()
-            );
-
-            request.setAttribute(
-                "totalAdmins",
-                dashboardDAO.compterAdministrateurs()
-            );
+            int totalUtilisateurs = dashboardService.compterUtilisateurs();
+            int totalProprietaires = dashboardService.compterProprietaires();
+            int totalAdmins = dashboardService.compterAdministrateurs();
 
             // Dernières maisons
-            List<Maison> dernieresMaisons =
-                dashboardDAO.listerDernieresMaisons();
-
-            request.setAttribute(
-                "dernieresMaisons",
-                dernieresMaisons
-            );
+            List<Maison> dernieresMaisons = dashboardService.listerDernieresMaisons();
+                
 
             // Maisons sur la carte
-            List<Maison> maisonsCarte =
-                dashboardDAO.listerMaisonsGeolocalisees();
+            List<Maison> maisonsCarte = dashboardService.listerMaisonsGeolocalisees();
+               
 
-            request.setAttribute(
-                "maisonsCarte",
-                maisonsCarte
-            );
+            // Envoyer les donnees au JSP
+            request.setAttribute("totalMaisons", totalMaisons);
+            request.setAttribute("maisonsDisponibles", maisonsDisponibles);
+            request.setAttribute("maisonsReservees", maisonsReservees);
 
-            request.getRequestDispatcher(
-                "/admin/dashboard.jsp"
-            ).forward(request, response);
+            request.setAttribute("totalUtilisateurs", totalUtilisateurs);
+            request.setAttribute("totalProprietaires", totalProprietaires);
+            request.setAttribute("totalAdmins", totalAdmins);
 
-            } catch (SQLException e) {
+            request.setAttribute("dernieresMaisons", dernieresMaisons);
+            request.setAttribute("maisonsCarte", maisonsCarte);
+
+            request.getRequestDispatcher( "/admin/dashboard.jsp").forward(request, response);
+                           
+
+        } catch (SQLException e) {
 
             throw new ServletException(
                 "Erreur lors du chargement du dashboard ADMIN.",

@@ -1,110 +1,90 @@
 package mg.tranomora.controller;
-import mg.tranomora.util.*;
-import jakarta.servlet.http.HttpSession;
-import mg.tranomora.model.*;
-import mg.tranomora.dao.*;
-import mg.tranomora.exception.*;
+
+import mg.tranomora.model.Utilisateur;
+import mg.tranomora.service.LoginService;
+import mg.tranomora.exception.UtilisateurException;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 
 @WebServlet("/loginServlet")
 public class LoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 1L;
+    private LoginService loginService;
+
+    public void init() {
+        loginService = new LoginService();
+    }
+
     
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-		String email = request.getParameter("email").trim();
-		String pwd = request.getParameter("password").trim(); 
-		
-		
-		
-		try {
-			Utilisateur u1= new Utilisateur();
-			u1.setEmail(email);
-			u1.setMotdepass(pwd);
-			Utilisateur u2= UtilisateurDAO.afficherUtilisateurByEmail(email);
-			if (u2 == null) {
-			    request.setAttribute("erreur", "Email ou mot de passe incorrect.");
-			    request.getRequestDispatcher("login.jsp").forward(request, response);
-			    return;
-			}
-			boolean check = PasswordUtil.checkpassword(u1.getMotdepass(),u2.getMotdepasshash());
-			
-			if (!"ACTIF".equalsIgnoreCase(u2.getStatut())) {
+    protected void doPost( HttpServletRequest request, HttpServletResponse response)
+    		 throws ServletException, IOException {
+                     
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
 
-	            request.setAttribute(
-	                    "erreur",
-	                    "Votre compte n'est pas encore activé."
-	            );
+        try {
 
-	            request.getRequestDispatcher("login.jsp").forward(request, response);
-	            return;
-			}
-			
-			if(check){
-				
-				HttpSession ancienneSession = request.getSession(false);
-				if(ancienneSession != null){
-					ancienneSession.invalidate();
-				}
-		        
-				HttpSession session = request.getSession(true);
-				             session.setAttribute("email", u2.getEmail());  
-				             
-				             session.setAttribute("idUtilisateur", u2.getIdUtilisateur());
-				             session.setAttribute("role", u2.getRole());
-				             session.setAttribute("statut", u2.getStatut());
+            // Authentification via le Service
+            Utilisateur utilisateur = loginService.authentifier(email, password);
+                    
+            if (utilisateur == null) {
 
-			 request.setAttribute("message", "Bien venue , vous etes connecter");
-			 if ("ADMIN".equals(u2.getRole())) {
+                request.setAttribute("erreur","Email ou mot de passe incorrect.");
+                request.getRequestDispatcher("/login.jsp").forward(request, response);
+                return;
+            }
 
-			     response.sendRedirect(request.getContextPath() + "/adminDashboard");
+            // Invalidation de l'ancienne session
+            HttpSession ancienneSession = request.getSession(false);
 
-			 } else if ("PROPRIETAIRE".equals(u2.getRole())) {
+            if (ancienneSession != null) {
+                ancienneSession.invalidate();
+            }
 
-			     response.sendRedirect(request.getContextPath() + "/proprietaire/dashboard");
+            // Création de la nouvelle session
+            HttpSession session = request.getSession(true);
 
-			 } else if ("UTILISATEUR".equals(u2.getRole())) {
+            session.setAttribute("email", utilisateur.getEmail());
+            session.setAttribute("idUtilisateur",utilisateur.getIdUtilisateur());            
+            session.setAttribute("role", utilisateur.getRole());
+            session.setAttribute("statut", utilisateur.getStatut());
 
-			     response.sendRedirect(request.getContextPath() + "/utilisateurDashboard");
+            // Redirection selon le rôle
+            String role = utilisateur.getRole();
 
-			 } else {
+            if ("ADMIN".equals(role)) {
 
-			     session.invalidate();
-			     response.sendRedirect(request.getContextPath() + "/login.jsp");
-			 }
-								
-				
-				
-			}else {
-				request.setAttribute("erreur","Email ou mot de passe incorrect.");
-				request.getRequestDispatcher("login.jsp").forward(request, response);
-			}
-			
-			 
-			
-			
-		}catch(UtilisateurException e) {
-			
-			request.setAttribute(
-	                "erreur",
-	                "Une erreur est survenue pendant la connexion" + e
-	            );
-			
-			request.getRequestDispatcher("login.jsp").forward(request, response);
-				
-			
-		}
-		
-		
-		
-		
-	
-	}
+                response.sendRedirect(request.getContextPath() + "/adminDashboard");
+                
+            } else if ("PROPRIETAIRE".equals(role)) {
 
+                response.sendRedirect(request.getContextPath() + "/proprietaire/dashboard");
+
+            } else if ("UTILISATEUR".equals(role)) {
+
+                response.sendRedirect(request.getContextPath() + "/utilisateurDashboard");
+                  
+            } else {
+
+                session.invalidate();
+
+                request.setAttribute("erreur","Rôle utilisateur non reconnu.");
+                request.getRequestDispatcher("/login.jsp").forward(request, response);                      
+            }
+
+        } catch (UtilisateurException e) {
+
+            request.setAttribute("erreur", e.getMessage());
+            request.getRequestDispatcher("/login.jsp")
+                   .forward(request, response);
+        }
+    }
 }

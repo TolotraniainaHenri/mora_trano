@@ -1,6 +1,6 @@
 package mg.tranomora.controller;
 
-import mg.tranomora.dao.MaisonDAO;
+import mg.tranomora.service.AdminMaisonService;
 import mg.tranomora.model.Maison;
 
 import jakarta.servlet.ServletException;
@@ -17,26 +17,30 @@ import java.util.List;
 @WebServlet("/adminMaison")
 public class AdminMaisonServlet extends HttpServlet {
 
-    private MaisonDAO maisonDAO;
-
+    private AdminMaisonService maisonService;
     
+    @Override
+    public void init() {
+        maisonService = new AdminMaisonService();
+    }
 
     @Override
-    protected void doGet( HttpServletRequest request,HttpServletResponse response)throws ServletException, IOException {
-           
-        //Session
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    		 throws ServletException, IOException { 
+                        
+
+        // VERIFICATION DE SESSION
         HttpSession session = request.getSession(false);
 
         if (session == null || session.getAttribute("email") == null) {
 
-            response.sendRedirect(
-                request.getContextPath() + "/login.jsp"
+            response.sendRedirect(request.getContextPath() + "/login.jsp"
+
             );
             return;
         }
 
-        // role et du status
-        
+        // Vérification du rôle et du statut
         String role = (String) session.getAttribute("role");
         String statut = (String) session.getAttribute("statut");
 
@@ -50,17 +54,12 @@ public class AdminMaisonServlet extends HttpServlet {
         }
 
         try {
-        	 maisonDAO = new MaisonDAO();
-        	 
-            // Récupération de toutes les maisons
-        	 
-            List<Maison> maisons = maisonDAO.listerToutesLesMaisons();
-                
 
-            // Transmission à la JSP
-            request.setAttribute("maisons", maisons);
+            // Récupération des maisons
+            List<Maison> maisons =
+                maisonService.listerToutesLesMaisons();
 
-            // Statistiques
+            // Calcul des statistiques
             int totalMaisons = maisons.size();
 
             long disponibles = maisons.stream()
@@ -78,12 +77,15 @@ public class AdminMaisonServlet extends HttpServlet {
                     || "INACTIVE".equalsIgnoreCase(m.getStatus()))
                 .count();
 
+            // Transmission à la JSP
+            request.setAttribute("maisons", maisons);
+
             request.setAttribute("totalMaisons", totalMaisons);
             request.setAttribute("maisonsDisponibles", disponibles);
             request.setAttribute("maisonsReservees", reservees);
             request.setAttribute("maisonsDesactivees", desactivees);
 
-            // Affichage de la page
+            // Affichage
             request.getRequestDispatcher(
                 "/admin/maisons.jsp"
             ).forward(request, response);

@@ -1,14 +1,6 @@
 package mg.tranomora.controller;
-import mg.tranomora.util.EmailUtil;
-import mg.tranomora.util.*;
 
-import mg.tranomora.model.*;
-import mg.tranomora.dao.*;
-import mg.tranomora.exception.UtilisateurException;
-
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-
+import mg.tranomora.service.ForgotPasswordService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,62 +13,63 @@ import java.io.IOException;
 
 @WebServlet("/ForgotPasswordServlet")
 public class ForgotPasswordServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-	private static final SecureRandom RANDOM= new SecureRandom();
-  
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String email= request.getParameter("email");
-		
-		Utilisateur u = new Utilisateur();
-		String code =String.valueOf(1000 + RANDOM.nextInt(10000));		
-		
-		try {
-		    try {
-			    u.setEmail(email);
-                String sujet = "Réinitialisation de votre mot de passe , Mora trano";
-                String contenu =
-                        "Mora Trano ,\n\n"
-                        + "Voici votre code de vérification : " + code + "\n\n"
-                        + "Ce code expire dans 10 minutes.\n"
-                        + "Si vous n'avez pas demandé cette réinitialisation, ignorez cet email.";
-                
-                // On envoie le code vers email
-                EmailUtil.envoyerEmail(code, sujet, contenu);
-                
-                
-                
-                byte[] empreinte = MessageDigest.getInstance("SHA-256")        // 2. Calculer l'empreinte SHA-256
-                        .digest(code.getBytes("UTF-8"));
-                StringBuilder codeHash = new StringBuilder();                  // 3. Convertir l'empreinte en hexadécimal
-                for (byte b : empreinte) {
-                    codeHash.append(String.format("%02x", b));
-                }
-                
-                
-                System.out.println("CODE : " + code + "  CodeHash : " + codeHash);
-                
-                
-                
-                
-                HttpSession session = request.getSession(true);
-                            session.setAttribute("resetEmail", email);
-                            session.setAttribute("resetCodeHash", codeHash.toString());
-                            session.setAttribute("resetCodeExpiresAt", System.currentTimeMillis() + 10 * 60 * 1000);  //retourne le temps actuel en millisecondes depuis le 1er janvier 1970 à minuit UTC.
-                            session.setAttribute("resetAttempts", 0); 
-                            
-                request.setAttribute("message","Un code de vérification a été envoyé à votre adresse email.");
-                request.getRequestDispatcher("verification.jsp").forward(request, response);
-                
 
-                     } catch (UtilisateurException e) {
-                    request.setAttribute("erreur", e);
-                    request.getRequestDispatcher("forgotPassword.jsp").forward(request, response);
-                  }
-            }catch(Exception e) {
+    private static final long serialVersionUID = 1L;
+    private ForgotPasswordService forgotPasswordService;
 
-                getServletContext().log("Erreur pendant la récupération du mot de passe", e);
-                request.setAttribute("erreur", "Erreur : " + e);
-                request.getRequestDispatcher("forgotpassword.jsp").forward(request, response);
-            }
-	}
-	}
+    @Override
+    public void init() {
+        forgotPasswordService = new ForgotPasswordService();
+    }
+
+    @Override
+    protected void doPost( HttpServletRequest request,HttpServletResponse response)
+    		throws ServletException, IOException {
+            
+        request.setCharacterEncoding("UTF-8");
+
+        String email = request.getParameter("email");
+
+        try {
+
+            // Appel du Service
+            String codeHash = forgotPasswordService.envoyerCodeVerification(email);
+                    
+            // Gestion de la session
+            HttpSession session = request.getSession(true);
+            
+            session.setAttribute("resetEmail", email.trim());
+            session.setAttribute("resetCodeHash", codeHash);
+
+            // Expiration apres 10 minutes
+            session.setAttribute("resetCodeExpiresAt",System.currentTimeMillis() + 10 * 60 * 1000                   
+            );
+            
+            // Initialisation du nombre de tentatives
+            session.setAttribute("resetAttempts", 0);
+
+            request.setAttribute(
+                    "message",
+                    "Un code de vérification a été envoyé à votre adresse email."
+            );
+
+            request.getRequestDispatcher("/verification.jsp")
+                   .forward(request, response);
+
+        } catch (IllegalArgumentException e) {
+
+            request.setAttribute("erreur", e.getMessage());
+            request.getRequestDispatcher("/forgotPassword.jsp").forward(request, response);
+                  
+        } catch (Exception e) {
+
+            getServletContext().log("Erreur pendant la récupération du mot de passe",e);
+            request.setAttribute(
+                    "erreur",
+                    "Une erreur est survenue lors de l'envoi du code. Veuillez réessayer."
+            );      
+            request.getRequestDispatcher("/forgotPassword.jsp")
+                   .forward(request, response);
+        }
+    }
+}
