@@ -1,0 +1,230 @@
+:root {
+    --bg: #101112;
+    --sidebar: #17191b;
+    --surface: #1b1e20;
+    --surface-hover: #222629;
+    --surface-soft: #25292c;
+
+    --orange: #fb542b;
+    --orange-hover: #e94720;
+    --orange-soft: rgba(251, 84, 43, 0.13);
+
+    --green: #16a36a;
+    --green-soft: rgba(22, 163, 106, 0.14);
+
+    --red: #e05252;
+    --red-soft: rgba(224, 82, 82, 0.14);
+
+    --blue: #438ee8;
+    --blue-soft: rgba(67, 142, 232, 0.14);
+
+    --text: #f4f4f4;
+    --muted: #969da2;
+    --border: #303538;
+
+    --radius: 14px;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* Général */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* En-tête */
+.header {
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo-trano {
+    color: var(--orange);
+}
+
+.logo-mora {
+    color: white;
+}
+
+.header-title {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Contenu principal */
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 26px;
+    color: var(--text);
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-add {
+    background: var(--green);
+    color: white;
+}
+
+.btn-add:hover {
+    background: #128858;
+}
+
+.btn-edit {
+    background: var(--orange-soft);
+    color: var(--orange);
+}
+
+.btn-edit:hover {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-delete {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.btn-delete:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* Tableau */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: var(--surface-soft);
+}
+
+th {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Images */
+td img {
+    width: 85px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* Formulaires dans le tableau */
+td form {
+    display: inline-block;
+}
+
+/* Statuts */
+.badge-principale {
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-secondaire {
+    background: var(--blue-soft);
+    color: var(--blue);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+    .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+}

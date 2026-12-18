@@ -106,7 +106,11 @@
   	             <i class="fas fa-house"></i>
   			    <span>Gestion des maisons</span>
 			</a>
-
+            <a href="<%= request.getContextPath() %>/admin/photos"
+  		          class="menu-link">
+  	             <i class="fas fa-house"></i>
+  			    <span>Gestion des Photos</span>
+			</a>
             <a href="<%= ctx %>/adminUtilisateur"
                class="menu-link">
                 <span>♙</span>

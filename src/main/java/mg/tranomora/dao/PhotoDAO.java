@@ -13,148 +13,117 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PhotoDAO {
+	public static Photo listerPhotoMaison(int id_photo) throws SQLException {
 
-    public static List<Photo> listerParMaison(int idMaison) throws SQLException {
+	    Photo photo = null;
 
-        List<Photo> photos = new ArrayList<>();
+	    String sql = "SELECT * FROM photo WHERE id_photo = ?";
 
-        String sql = """
-            SELECT
-                id_photo,
-                id_maison,
-                public_id,
-                url_photo,
-                ordre,
-                est_principale
-            FROM photo
-            WHERE id_maison = ?
-            ORDER BY est_principale DESC, ordre ASC, id_photo ASC
-        """;
+	    try (Connection con = DBConnection.getConnexion();
+	         PreparedStatement ps = con.prepareStatement(sql)) {
 
-        try (Connection connexion = DBConnection.getConnexion();
-             PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        ps.setInt(1, id_photo);
 
-            ps.setInt(1, idMaison);
+	        try (ResultSet rs = ps.executeQuery()) {
 
-            try (ResultSet rs = ps.executeQuery()) {
+	            if (rs.next()) {
 
-                while (rs.next()) {
+	                photo = new Photo();
 
-                	   Photo photo = new Photo();
-                       try {
-                        photo.setIdPhoto(rs.getInt("id_photo"));
-                        photo.setIdMaison(rs.getInt("id_maison"));
-                        photo.setPublicId(rs.getString("public_id"));
-                        photo.setUrlPhoto(rs.getString("url_photo"));
-                        photo.setOrdre(rs.getInt("ordre"));
-                        photo.setEstPrincipale(
-                            rs.getBoolean("est_principale")
-                        );
-                       }catch(PhotoException e) {
-                    	   System.out.println(e);
-                       }
+	                try {
+	                    photo.setIdPhoto(rs.getInt("id_photo"));
+	                    photo.setIdMaison(rs.getInt("id_maison"));
+	                    photo.setPublicId(rs.getString("public_id"));
+	                    photo.setUrlPhoto(rs.getString("url_photo"));
+	                    photo.setOrdre(rs.getInt("ordre"));
+	                    photo.setEstPrincipale(rs.getBoolean("est_principale"));
 
-                    photos.add(photo);
-                }
-            }
-        }
+	                } catch (PhotoException e) {
+	                    e.printStackTrace();
+	                }
+	            }
+	        }
+	    }
 
-        return photos;
-    }
-    public static boolean updatePhotoById(int id_photo, int id_maison,String url_photo,int ordre,boolean est_principale) throws SQLException{
-    	
-    	boolean check = false;
-    	String sql = "UPDATE photo SET id_maison=? ,url_photo=?, ordre=?, est_principale=? WHERE id_photo=?";
-    	try(Connection con=DBConnection.getConnexion();
-    			PreparedStatement ps = con.prepareStatement(sql)){
-    		ps.setInt(1, id_maison);
-    		ps.setString(2, url_photo);
-    		ps.setInt(3, ordre);
-    		ps.setBoolean(4, est_principale);
-    		ps.setInt(5,  id_photo);
-    		int result  = ps.executeUpdate();
-    		
-    		if(result >0) {
-    			check = true;
-    		}else {
-    			check = false;
-    		}
-    	}
-    	return check;
-    }
+	    return photo;
+	}
+	public static boolean updatePhotoById(
+									        int id_photo,
+									        int id_maison,
+									        String public_id,
+									        String url_photo,
+									        int ordre,
+									        boolean est_principale) throws SQLException {
+
+	    String sql = "UPDATE photo SET id_maison = ?, public_id = ?, "
+	               + "url_photo = ?, ordre = ?, est_principale = ? "
+	               + "WHERE id_photo = ?";
+
+	    try (Connection con = DBConnection.getConnexion();
+	         PreparedStatement ps = con.prepareStatement(sql)) {
+
+	        ps.setInt(1, id_maison);
+	        ps.setString(2, public_id);
+	        ps.setString(3, url_photo);
+	        ps.setInt(4, ordre);
+	        ps.setBoolean(5, est_principale);
+	        ps.setInt(6, id_photo);
+
+	        return ps.executeUpdate() > 0;
+	    }
+	}
     
-    public static List<Photo> listerTousMaison() throws SQLException {
+	public static List<Photo> listerTousMaison() throws SQLException {
 
-        List<Photo> photos = new ArrayList<>();
+	    List<Photo> photos = new ArrayList<>();
 
-        String sql = "SELECT*FROM photo";
-                
-           
+	    String sql = """
+	        SELECT
+	            p.id_photo,
+	            p.id_maison,
+	            p.public_id,
+	            p.url_photo,
+	            p.ordre,
+	            p.est_principale,
+	            m.titre AS titre_maison
 
-        try (Connection connexion = DBConnection.getConnexion();
-             PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        FROM photo p
 
+	        LEFT JOIN maison m
+	            ON p.id_maison = m.id_maison
 
-            try (ResultSet rs = ps.executeQuery()) {
+	        ORDER BY p.id_photo DESC
+	    """;
 
-                while (rs.next()) {
+	    try (Connection con = DBConnection.getConnexion();
+	         PreparedStatement ps = con.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
 
-                    Photo photo = new Photo();
-                   try {
-                    photo.setIdPhoto(rs.getInt("id_photo"));
-                    photo.setIdMaison(rs.getInt("id_maison"));
-                    photo.setPublicId(rs.getString("public_id"));
-                    photo.setUrlPhoto(rs.getString("url_photo"));
-                    photo.setOrdre(rs.getInt("ordre"));
-                    photo.setEstPrincipale(
-                        rs.getBoolean("est_principale")
-                    );
-                   }catch(PhotoException e) {
-                	   System.out.println(e);
-                   }
+	        while (rs.next()) {
 
-                    photos.add(photo);
-                }
-            }
-        }
+	            Photo photo = new Photo();
 
-        return photos;
-    }
-    public static Photo listerPhotoMaison(int id_photo) throws SQLException {
+	            try {
+	                photo.setIdPhoto(rs.getInt("id_photo"));
+	                photo.setIdMaison(rs.getInt("id_maison"));
+	                photo.setPublicId(rs.getString("public_id"));
+	                photo.setUrlPhoto(rs.getString("url_photo"));
+	                photo.setOrdre(rs.getInt("ordre"));
+	                photo.setEstPrincipale(rs.getBoolean("est_principale"));
 
-    	Photo photo = new Photo();
+	            } catch (PhotoException e) {
+	                e.printStackTrace();
+	            }
 
-        String sql = "SELECT*FROM photo WHERE id_photo=?";            
-           
+	            photo.setTitreMaison(rs.getString("titre_maison"));
 
-        try (Connection connexion = DBConnection.getConnexion();
-             PreparedStatement ps = connexion.prepareStatement(sql)) {
-                              ps.setInt(1, id_photo);
+	            photos.add(photo);
+	        }
+	    }
 
-            try (ResultSet rs = ps.executeQuery()) {
-
-                while (rs.next()) {
-
-                    
-                   try {
-                    photo.setIdPhoto(rs.getInt("id_photo"));
-                    photo.setIdMaison(rs.getInt("id_maison"));
-                    photo.setPublicId(rs.getString("public_id"));
-                    photo.setUrlPhoto(rs.getString("url_photo"));
-                    photo.setOrdre(rs.getInt("ordre"));
-                    photo.setEstPrincipale(
-                        rs.getBoolean("est_principale")
-                    );
-                   }catch(PhotoException e) {
-                	   System.out.println(e);
-                   }
-
-                }
-            }
-        }
-
-        return photo;
-    }
+	    return photos;
+	}
+    
 public static boolean supprimerPhotoById(int id_photo) throws SQLException{
     	
     	boolean check = false;

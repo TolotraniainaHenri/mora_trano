@@ -1,0 +1,165 @@
+:root {
+    --bg: #101112;
+    --sidebar: #17191b;
+    --surface: #1b1e20;
+    --surface-hover: #222629;
+    --surface-soft: #25292c;
+
+    --orange: #fb542b;
+    --orange-hover: #e94720;
+    --orange-soft: rgba(251, 84, 43, 0.13);
+
+    --green: #16a36a;
+    --green-soft: rgba(22, 163, 106, 0.14);
+
+    --red: #e05252;
+    --text: #f4f4f4;
+    --muted: #969da2;
+    --border: #303538;
+
+    --radius: 14px;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* En-tête */
+.header {
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 35px;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo-trano {
+    color: var(--orange);
+}
+
+.logo-mora {
+    color: white;
+}
+
+/* Conteneur */
+.container {
+    max-width: 600px;
+    margin: 45px auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    color: var(--text);
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+/* Formulaire */
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--orange-soft);
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+/* Boutons */
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save {
+    background: var(--green);
+    color: white;
+}
+
+.save:hover {
+    background: #128858;
+}
+
+.cancel {
+    background: var(--surface-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.cancel:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+/* Responsive */
+@media screen and (max-width: 650px) {
+    .container {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+
+    .header {
+        padding: 16px 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

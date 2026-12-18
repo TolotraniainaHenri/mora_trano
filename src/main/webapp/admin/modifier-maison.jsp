@@ -337,25 +337,7 @@
                         </p>
 
                     <% } %>
-
-                    <p class="photo-info">
-                        La photo actuelle sera conservée si vous ne choisissez
-                        pas une nouvelle image.
-                    </p>
-
-
-                    <div class="form-group">
-                        <label for="photo">Changer la photo</label>
-
-                        <input type="file"
-                               id="photo"
-                               name="photo"
-                               accept="image/jpeg,image/png,image/webp">
-
-                        <small>
-                            Formats acceptés : JPG, PNG et WEBP.
-                        </small>
-                    </div>
+                     
 
                 </section>
 

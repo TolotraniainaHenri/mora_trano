@@ -16,7 +16,7 @@ import java.util.List;
 public class AccueilServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	private final MaisonDAO maisonDAO = new  MaisonDAO();
-       
+      
  
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
 		

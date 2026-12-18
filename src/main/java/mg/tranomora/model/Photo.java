@@ -9,7 +9,19 @@ public class Photo {
     private String urlPhoto;
     private int ordre;
     private boolean estPrincipale;
+    private String titreMaison;
 
+    
+    
+    public String getTitreMaison() {
+        return titreMaison;
+    }
+
+    public void setTitreMaison(String titreMaison) {
+        this.titreMaison = titreMaison;
+    }
+    
+    
     public int getIdPhoto() {
         return idPhoto;
     }
@@ -32,7 +44,6 @@ public class Photo {
     	       }else {
     	    	this.idMaison = idMaison;
     	    	}
-        this.idMaison = idMaison;
     }
 
     public String getPublicId() {
