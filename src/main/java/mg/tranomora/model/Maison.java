@@ -19,6 +19,9 @@ public class Maison {
     private String status;
     private String urlPhoto;
     
+    private int  nb_salles_bain;
+    private int  nb_piece;
+    
     
  // Informations du propriétaire
     private Integer idProprietaire;
@@ -29,6 +32,14 @@ public class Maison {
     private BigDecimal latitude;
     private BigDecimal longitude;
 
+    
+    public int getNbSallesBain(){
+    	return nb_salles_bain;
+    }
+    public void setNbSallesBain(int nb_salles_bain){
+    	this.nb_salles_bain = nb_salles_bain;
+    }
+    
     public int getIdMaison() {
         return idMaison;
     }

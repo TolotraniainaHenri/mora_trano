@@ -1,4 +1,5 @@
 package mg.tranomora.dao;
+import java.math.BigDecimal;
 
 
 import mg.tranomora.config.DBConnection;
@@ -281,5 +282,83 @@ public class MaisonDAO {
 		        return ps.executeUpdate() > 0;
 		    }
 		}
-
+	 
+	 public boolean AjouterMaison(
+			                      int id_proprietaire,
+			                      String titre,
+			                      String adress,
+			                      String ville,
+			                      String quartier,
+			                      BigDecimal prix,
+			                      BigDecimal frais_reservation,
+			                      String devise,
+			                      BigDecimal superficie,
+			                      int  nb_chambres,
+			                      int nb_salles_bain,
+			                      String description,
+			                      BigDecimal latitude,
+			                      BigDecimal longitude,
+			                      String status
+			                   ) throws SQLException {
+		
+		 String sql = """
+		 		 INSERT INTO maison(
+		 		    id_proprietaire,
+		            titre,
+		            adress,
+		            ville,
+		            quartier,
+		            prix,
+		            frais_reservation,
+		            devise,
+		            superficie,
+		            nb_chambres,
+		            nb_salles_bain,
+		            description,
+		            latitude,
+		            longitude,
+		            status
+		 		 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		 		""";
+		 
+		 try(  Connection con = DBConnection.getConnexion(); 
+			  PreparedStatement ps = con.prepareStatement(sql)){
+	 
+			 ps.setInt(1, id_proprietaire);
+			 ps.setString(2, titre);
+			 ps.setString(3, adress);
+			 ps.setString(4, ville);
+			 ps.setString(5, quartier);
+			 ps.setBigDecimal(6, prix);
+			 ps.setBigDecimal(7, frais_reservation);
+			 ps.setString(8, devise);
+			 ps.setBigDecimal(9, superficie);
+			 ps.setInt(10, nb_chambres);
+			 ps.setInt(11, nb_salles_bain);
+			 ps.setString(12, description);
+			 ps.setBigDecimal(13, latitude);
+			 ps.setBigDecimal(14, longitude);
+			 ps.setString(15, status);	
+			 
+			 return ps.execute();	 
+			 
+		 }		 
+		 
+	 }
+	 
+public boolean supprimerMaisonById (int id_maison)  throws SQLException {
+	String sql = """
+			DELETE FROM maison WHERE id_maison = ?
+			""";
+	try(Connection con = DBConnection.getConnexion();
+		PreparedStatement ps = con.prepareStatement(sql)){
+		ps.setInt(1, id_maison);
+		
+		return ps.execute();
+	}
+	
+ }
+	 
 }
+
+

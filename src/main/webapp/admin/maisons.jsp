@@ -164,6 +164,13 @@ long maisonsDesactivees = request.getAttribute("maisonsDesactivees") != null
                 Administrateur
             </div>
         </div>
+        <div class="topbar-right">
+            <div class="admin-badge">
+              <a href="<%= request.getContextPath()%>/admin/maison/ajouter">
+                Ajouter Maison
+              </a>
+            </div>
+        </div>
 
     </header>
 
